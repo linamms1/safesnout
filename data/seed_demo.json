@@ -1,0 +1,2512 @@
+{
+  "_meta": {
+    "name": "SafeSnout demo data v1.1",
+    "purpose": "Fake household used to demonstrate and test every SafeSnout feature. Not real reference data (safety_reference.json is a separate file).",
+    "timestamp_formats": {
+      "-2d@08:00": "2 days before today at 08:00 in the household time zone ('+5d@09:00' = 5 days ahead, '0d@07:30' = today)",
+      "-30h": "30 hours before the moment the loader runs"
+    },
+    "loader_rules": [
+      "Resolve every relative timestamp when the loader runs, using the household time zone.",
+      "Fields ending in _key (pet_key, plan_key, medication_key, member_key, logged_by_key, given_by_key, created_by_key) refer to the 'key' of another record in this file; resolve them to generated ids. The 'key' field itself is not a database column.",
+      "If a record has only_if_past = true, skip it when its resolved time is in the future.",
+      "If a record has created_at, use it instead of the insert time (needed so pets are 'older than 24 hours').",
+      "Do NOT decrement medications.quantity_on_hand for seeded medication_doses. quantity_on_hand is already the current count.",
+      "Unknown fields such as 'key' and 'only_if_past' must be stripped before database inserts.",
+      "Auth users are not created by this file. The demo members' emails must be registered through normal sign-up (or created by an admin-only step). Replace the example.com emails with real team addresses to test email reminders.",
+      "Load this file after 3:00 AM household time so 'hours ago' records fall on the same local day."
+    ]
+  },
+  "household": {
+    "key": "demo_home",
+    "name": "Rivera-Lee Household (DEMO)",
+    "timezone": "America/Chicago",
+    "is_demo": true
+  },
+  "household_members": [
+    {
+      "key": "alex",
+      "display_name": "Alex Rivera",
+      "email": "alex.demo@example.com",
+      "role": "owner",
+      "notify_email": true
+    },
+    {
+      "key": "jordan",
+      "display_name": "Jordan Lee",
+      "email": "jordan.demo@example.com",
+      "role": "member",
+      "notify_email": true
+    }
+  ],
+  "invites": [
+    {
+      "key": "inv1",
+      "email": "sam.demo@example.com",
+      "token": "demo-invite-token-1",
+      "status": "pending",
+      "created_by_key": "alex",
+      "created_at": "-2d@10:00"
+    }
+  ],
+  "pets": [
+    {
+      "key": "pepper",
+      "name": "Pepper",
+      "species": "dog",
+      "breed": "Border Collie mix",
+      "birth_date": "-1520d@00:00",
+      "sex": "female (spayed)",
+      "target_weight": 38.0,
+      "weight_unit": "lb",
+      "photo_url": null,
+      "notes": "Seasonal itchy skin; allergic to chicken. Loves fetch.",
+      "created_at": "-90d@09:00"
+    },
+    {
+      "key": "miso",
+      "name": "Miso",
+      "species": "cat",
+      "breed": "Domestic Shorthair",
+      "birth_date": "-2300d@00:00",
+      "sex": "female (spayed)",
+      "target_weight": 10.0,
+      "weight_unit": "lb",
+      "photo_url": null,
+      "notes": "Indoor cat. Occasional hairballs. Steady eater.",
+      "created_at": "-90d@09:00"
+    },
+    {
+      "key": "biscuit",
+      "name": "Biscuit",
+      "species": "dog",
+      "breed": "Beagle",
+      "birth_date": "-2600d@00:00",
+      "sex": "male (neutered)",
+      "target_weight": 25.0,
+      "weight_unit": "lb",
+      "photo_url": null,
+      "notes": "TEST FIXTURE for the dog 'two skipped meals in one day' rule. Wheat sensitivity.",
+      "created_at": "-90d@09:00"
+    },
+    {
+      "key": "luna",
+      "name": "Luna",
+      "species": "cat",
+      "breed": "Maine Coon mix",
+      "birth_date": "-1100d@00:00",
+      "sex": "female (spayed)",
+      "target_weight": 12.0,
+      "weight_unit": "lb",
+      "photo_url": null,
+      "notes": "TEST FIXTURE for the cat '24 hours without a meal' rule.",
+      "created_at": "-90d@09:00"
+    }
+  ],
+  "pet_allergies": [
+    {
+      "pet_key": "pepper",
+      "ingredient_term": "chicken",
+      "source": "owner_entered",
+      "created_at": "-200d@10:00"
+    },
+    {
+      "pet_key": "biscuit",
+      "ingredient_term": "wheat",
+      "source": "owner_entered",
+      "created_at": "-150d@10:00"
+    }
+  ],
+  "feeding_plans": [
+    {
+      "key": "pepper_kibble",
+      "pet_key": "pepper",
+      "label": "Dry food",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "food_barcode": null,
+      "amount_text": "1 cup",
+      "meals_per_day": 2,
+      "meal_times": [
+        "07:30",
+        "18:00"
+      ],
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "active": true
+    },
+    {
+      "key": "miso_kibble",
+      "pet_key": "miso",
+      "label": "Dry food",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "food_barcode": null,
+      "amount_text": "1/4 cup",
+      "meals_per_day": 2,
+      "meal_times": [
+        "07:00",
+        "18:30"
+      ],
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "active": true
+    },
+    {
+      "key": "biscuit_kibble",
+      "pet_key": "biscuit",
+      "label": "Dry food",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "food_barcode": null,
+      "amount_text": "3/4 cup",
+      "meals_per_day": 2,
+      "meal_times": [
+        "07:30",
+        "17:30"
+      ],
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "active": true
+    },
+    {
+      "key": "luna_kibble",
+      "pet_key": "luna",
+      "label": "Dry food",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "food_barcode": null,
+      "amount_text": "1/3 cup",
+      "meals_per_day": 2,
+      "meal_times": [
+        "07:00",
+        "19:00"
+      ],
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "active": true
+    },
+    {
+      "key": "miso_old",
+      "pet_key": "miso",
+      "label": "Old wet food (discontinued)",
+      "food_name": "Harvest Valley Pate Tuna",
+      "food_barcode": null,
+      "amount_text": "1/2 can",
+      "meals_per_day": 1,
+      "meal_times": [
+        "12:00"
+      ],
+      "ingredients_text": "tuna, water, fish broth, guar gum",
+      "active": false
+    }
+  ],
+  "meal_logs": [
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-14d@07:30",
+      "logged_at": "-14d@07:45",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-14d@18:00",
+      "logged_at": "-14d@18:03",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@07:30",
+      "logged_at": "-13d@07:38",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@18:00",
+      "logged_at": "-13d@18:13",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-12d@07:30",
+      "logged_at": "-12d@07:48",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "most",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-12d@18:00",
+      "logged_at": "-12d@18:06",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-11d@07:30",
+      "logged_at": "-11d@07:41",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-11d@18:00",
+      "logged_at": "-11d@18:16",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@07:30",
+      "logged_at": "-10d@07:34",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@18:00",
+      "logged_at": "-10d@18:09",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-9d@07:30",
+      "logged_at": "-9d@07:44",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-9d@18:00",
+      "logged_at": "-9d@18:02",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-8d@07:30",
+      "logged_at": "-8d@07:37",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-8d@18:00",
+      "logged_at": "-8d@18:12",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@07:30",
+      "logged_at": "-7d@07:47",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@18:00",
+      "logged_at": "-7d@18:05",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-6d@07:30",
+      "logged_at": "-6d@07:40",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-6d@18:00",
+      "logged_at": "-6d@18:15",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "most",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-5d@07:30",
+      "logged_at": "-5d@07:33",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-5d@18:00",
+      "logged_at": "-5d@18:08",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@07:30",
+      "logged_at": "-4d@07:43",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@18:00",
+      "logged_at": "-4d@18:18",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-3d@07:30",
+      "logged_at": "-3d@07:36",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-3d@18:00",
+      "logged_at": "-3d@18:11",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-2d@07:30",
+      "logged_at": "-2d@07:46",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "half",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-2d@18:00",
+      "logged_at": "-2d@18:04",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "half",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": "Left half of the bowl after getting jerky treats."
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-1d@07:30",
+      "logged_at": "-1d@07:39",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "half",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-1d@18:00",
+      "logged_at": "-1d@18:14",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "little",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": "Barely touched dinner, scratching a lot."
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "0d@07:30",
+      "logged_at": "0d@07:32",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "half",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null,
+      "only_if_past": true
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": "pepper_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "0d@18:00",
+      "logged_at": "0d@18:07",
+      "food_name": "Harvest Valley Salmon & Rice Adult",
+      "amount_served_text": "1 cup",
+      "amount_eaten": "half",
+      "is_treat": false,
+      "ingredients_text": "salmon, rice, oatmeal, canola oil, flaxseed, dried beet pulp, natural flavor, mixed tocopherols (preservative)",
+      "notes": null,
+      "only_if_past": true
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-14d@07:00",
+      "logged_at": "-14d@07:15",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-14d@18:30",
+      "logged_at": "-14d@18:33",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@07:00",
+      "logged_at": "-13d@07:08",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@18:30",
+      "logged_at": "-13d@18:43",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-12d@07:00",
+      "logged_at": "-12d@07:18",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-12d@18:30",
+      "logged_at": "-12d@18:36",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-11d@07:00",
+      "logged_at": "-11d@07:11",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-11d@18:30",
+      "logged_at": "-11d@18:46",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "most",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@07:00",
+      "logged_at": "-10d@07:04",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@18:30",
+      "logged_at": "-10d@18:39",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-9d@07:00",
+      "logged_at": "-9d@07:14",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-9d@18:30",
+      "logged_at": "-9d@18:32",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-8d@07:00",
+      "logged_at": "-8d@07:07",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "most",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-8d@18:30",
+      "logged_at": "-8d@18:42",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@07:00",
+      "logged_at": "-7d@07:17",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@18:30",
+      "logged_at": "-7d@18:35",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-6d@07:00",
+      "logged_at": "-6d@07:10",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-6d@18:30",
+      "logged_at": "-6d@18:45",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-5d@07:00",
+      "logged_at": "-5d@07:03",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "none",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-5d@18:30",
+      "logged_at": "-5d@18:38",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@07:00",
+      "logged_at": "-4d@07:13",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@18:30",
+      "logged_at": "-4d@18:48",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-3d@07:00",
+      "logged_at": "-3d@07:06",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-3d@18:30",
+      "logged_at": "-3d@18:41",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "most",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-2d@07:00",
+      "logged_at": "-2d@07:16",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-2d@18:30",
+      "logged_at": "-2d@18:34",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-1d@07:00",
+      "logged_at": "-1d@07:09",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-1d@18:30",
+      "logged_at": "-1d@18:44",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "0d@07:00",
+      "logged_at": "0d@07:02",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null,
+      "only_if_past": true
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": "miso_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "0d@18:30",
+      "logged_at": "0d@18:37",
+      "food_name": "Harvest Valley Indoor Cat Whitefish",
+      "amount_served_text": "1/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "whitefish, brown rice, pea protein, fish oil, dried cranberries, taurine, vitamin E supplement",
+      "notes": null,
+      "only_if_past": true
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-14d@07:30",
+      "logged_at": "-14d@07:45",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-14d@17:30",
+      "logged_at": "-14d@17:33",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@07:30",
+      "logged_at": "-13d@07:38",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@17:30",
+      "logged_at": "-13d@17:43",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-12d@07:30",
+      "logged_at": "-12d@07:48",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-12d@17:30",
+      "logged_at": "-12d@17:36",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-11d@07:30",
+      "logged_at": "-11d@07:41",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-11d@17:30",
+      "logged_at": "-11d@17:46",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@07:30",
+      "logged_at": "-10d@07:34",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@17:30",
+      "logged_at": "-10d@17:39",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-9d@07:30",
+      "logged_at": "-9d@07:44",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-9d@17:30",
+      "logged_at": "-9d@17:32",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-8d@07:30",
+      "logged_at": "-8d@07:37",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-8d@17:30",
+      "logged_at": "-8d@17:42",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@07:30",
+      "logged_at": "-7d@07:47",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@17:30",
+      "logged_at": "-7d@17:35",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-6d@07:30",
+      "logged_at": "-6d@07:40",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-6d@17:30",
+      "logged_at": "-6d@17:45",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-5d@07:30",
+      "logged_at": "-5d@07:33",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-5d@17:30",
+      "logged_at": "-5d@17:38",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@07:30",
+      "logged_at": "-4d@07:43",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@17:30",
+      "logged_at": "-4d@17:48",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-3d@07:30",
+      "logged_at": "-3d@07:36",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-3d@17:30",
+      "logged_at": "-3d@17:41",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-2d@07:30",
+      "logged_at": "-2d@07:46",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-2d@17:30",
+      "logged_at": "-2d@17:34",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-1d@07:30",
+      "logged_at": "-1d@07:39",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-1d@17:30",
+      "logged_at": "-1d@17:44",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "0d@07:30",
+      "logged_at": "-3h",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "none",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": "Refused breakfast."
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": "biscuit_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "0d@17:30",
+      "logged_at": "-1h",
+      "food_name": "Harvest Valley Beef & Barley Adult",
+      "amount_served_text": "3/4 cup",
+      "amount_eaten": "none",
+      "is_treat": false,
+      "ingredients_text": "beef, barley, peas, beef fat, dried tomato pomace, natural flavor, mixed tocopherols (preservative)",
+      "notes": "Refused dinner too."
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-14d@07:00",
+      "logged_at": "-14d@07:15",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-14d@19:00",
+      "logged_at": "-14d@19:03",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@07:00",
+      "logged_at": "-13d@07:08",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-13d@19:00",
+      "logged_at": "-13d@19:13",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-12d@07:00",
+      "logged_at": "-12d@07:18",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-12d@19:00",
+      "logged_at": "-12d@19:06",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-11d@07:00",
+      "logged_at": "-11d@07:11",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-11d@19:00",
+      "logged_at": "-11d@19:16",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@07:00",
+      "logged_at": "-10d@07:04",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-10d@19:00",
+      "logged_at": "-10d@19:09",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-9d@07:00",
+      "logged_at": "-9d@07:14",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-9d@19:00",
+      "logged_at": "-9d@19:02",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-8d@07:00",
+      "logged_at": "-8d@07:07",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-8d@19:00",
+      "logged_at": "-8d@19:12",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@07:00",
+      "logged_at": "-7d@07:17",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-7d@19:00",
+      "logged_at": "-7d@19:05",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-6d@07:00",
+      "logged_at": "-6d@07:10",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-6d@19:00",
+      "logged_at": "-6d@19:15",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-5d@07:00",
+      "logged_at": "-5d@07:03",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-5d@19:00",
+      "logged_at": "-5d@19:08",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@07:00",
+      "logged_at": "-4d@07:13",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-4d@19:00",
+      "logged_at": "-4d@19:18",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-3d@07:00",
+      "logged_at": "-3d@07:06",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-3d@19:00",
+      "logged_at": "-3d@19:11",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": "-2d@07:00",
+      "logged_at": "-2d@07:16",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "jordan",
+      "scheduled_for": "-2d@19:00",
+      "logged_at": "-2d@19:04",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": null,
+      "logged_at": "-30h",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "all",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": null
+    },
+    {
+      "pet_key": "luna",
+      "plan_key": "luna_kibble",
+      "logged_by_key": "alex",
+      "scheduled_for": null,
+      "logged_at": "-20h",
+      "food_name": "Harvest Valley Turkey Indoor Cat",
+      "amount_served_text": "1/3 cup",
+      "amount_eaten": "none",
+      "is_treat": false,
+      "ingredients_text": "turkey, turkey meal, rice, pea protein, fish oil, taurine, vitamin E supplement",
+      "notes": "Sniffed the bowl and walked away."
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": null,
+      "logged_by_key": "jordan",
+      "scheduled_for": null,
+      "logged_at": "-2d@17:00",
+      "food_name": "Chicken jerky strips",
+      "amount_served_text": "3 strips",
+      "amount_eaten": "all",
+      "is_treat": true,
+      "ingredients_text": "chicken, glycerin, salt",
+      "notes": "Gift from a neighbor."
+    },
+    {
+      "pet_key": "pepper",
+      "plan_key": null,
+      "logged_by_key": "alex",
+      "scheduled_for": null,
+      "logged_at": "-10d@15:30",
+      "food_name": "Peanut butter biscuit",
+      "amount_served_text": "1 biscuit",
+      "amount_eaten": "all",
+      "is_treat": true,
+      "ingredients_text": "wheat flour, peanut butter, oats, molasses",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "plan_key": null,
+      "logged_by_key": "alex",
+      "scheduled_for": null,
+      "logged_at": "-6d@20:00",
+      "food_name": "Freeze-dried salmon bites",
+      "amount_served_text": "5 pieces",
+      "amount_eaten": "all",
+      "is_treat": true,
+      "ingredients_text": "salmon",
+      "notes": null
+    },
+    {
+      "pet_key": "biscuit",
+      "plan_key": null,
+      "logged_by_key": "jordan",
+      "scheduled_for": null,
+      "logged_at": "-9d@16:00",
+      "food_name": "Carrot slices",
+      "amount_served_text": "a few",
+      "amount_eaten": "all",
+      "is_treat": true,
+      "ingredients_text": "carrot",
+      "notes": null
+    }
+  ],
+  "health_events": [
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "occurred_at": "-25d@09:15",
+      "type": "vomiting",
+      "notes": "Once, after eating grass."
+    },
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "jordan",
+      "occurred_at": "-1d@20:00",
+      "type": "scratching",
+      "notes": "Scratching ears and belly a lot."
+    },
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "occurred_at": "-1d@22:00",
+      "type": "allergic_flare_up",
+      "notes": "Red patches on belly and itchy ears."
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "alex",
+      "occurred_at": "-19d@08:10",
+      "type": "hairball",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "jordan",
+      "occurred_at": "-9d@07:40",
+      "type": "hairball",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "alex",
+      "occurred_at": "-4d@19:05",
+      "type": "hairball",
+      "notes": null
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "alex",
+      "occurred_at": "-2d@07:20",
+      "type": "hairball",
+      "notes": "Second one this week."
+    },
+    {
+      "pet_key": "biscuit",
+      "logged_by_key": "jordan",
+      "occurred_at": "-30d@12:00",
+      "type": "stool_issue",
+      "notes": "Soft stool, resolved in a day."
+    },
+    {
+      "pet_key": "luna",
+      "logged_by_key": "alex",
+      "occurred_at": "-40d@18:30",
+      "type": "hairball",
+      "notes": null
+    }
+  ],
+  "weight_logs": [
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "measured_at": "-60d@09:00",
+      "weight": 38.8,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "measured_at": "-45d@09:00",
+      "weight": 38.5,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "measured_at": "-30d@09:00",
+      "weight": 38.1,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "measured_at": "-14d@09:00",
+      "weight": 37.8,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "pepper",
+      "logged_by_key": "alex",
+      "measured_at": "-1d@09:00",
+      "weight": 37.1,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "jordan",
+      "measured_at": "-60d@09:00",
+      "weight": 10.2,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "jordan",
+      "measured_at": "-40d@09:00",
+      "weight": 10.3,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "jordan",
+      "measured_at": "-20d@09:00",
+      "weight": 10.1,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "miso",
+      "logged_by_key": "jordan",
+      "measured_at": "-3d@09:00",
+      "weight": 10.2,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "biscuit",
+      "logged_by_key": "alex",
+      "measured_at": "-55d@09:00",
+      "weight": 25.1,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "biscuit",
+      "logged_by_key": "alex",
+      "measured_at": "-28d@09:00",
+      "weight": 25.0,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "biscuit",
+      "logged_by_key": "alex",
+      "measured_at": "-5d@09:00",
+      "weight": 25.2,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "luna",
+      "logged_by_key": "jordan",
+      "measured_at": "-50d@09:00",
+      "weight": 11.6,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "luna",
+      "logged_by_key": "jordan",
+      "measured_at": "-25d@09:00",
+      "weight": 11.5,
+      "unit": "lb"
+    },
+    {
+      "pet_key": "luna",
+      "logged_by_key": "jordan",
+      "measured_at": "-4d@09:00",
+      "weight": 11.7,
+      "unit": "lb"
+    }
+  ],
+  "medications": [
+    {
+      "key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "name": "Carprofen",
+      "strength_text": "25 mg chewable tablet",
+      "form": "chewable tablet",
+      "directions_text": "1 tablet by mouth once daily with food, as directed by your veterinarian.",
+      "doses_per_day": 1,
+      "dose_times": [
+        "08:00"
+      ],
+      "quantity_per_dose": 1,
+      "quantity_on_hand": 6,
+      "start_date": "-90d@00:00",
+      "end_date": null,
+      "label_photo_url": null,
+      "active": true
+    },
+    {
+      "key": "miso_omega",
+      "pet_key": "miso",
+      "name": "Omega-3 fish oil capsules",
+      "strength_text": "500 mg capsule",
+      "form": "capsule",
+      "directions_text": "1 capsule by mouth once daily with breakfast, as directed by your veterinarian.",
+      "doses_per_day": 1,
+      "dose_times": [
+        "07:00"
+      ],
+      "quantity_per_dose": 1,
+      "quantity_on_hand": 40,
+      "start_date": "-60d@00:00",
+      "end_date": null,
+      "label_photo_url": null,
+      "active": true
+    }
+  ],
+  "medication_doses": [
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-14d@08:00",
+      "given_at": "-14d@08:08",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-13d@08:00",
+      "given_at": "-13d@08:07",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-12d@08:00",
+      "given_at": "-12d@08:06",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-11d@08:00",
+      "given_at": "-11d@08:05",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-10d@08:00",
+      "given_at": "-10d@08:04",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-9d@08:00",
+      "given_at": "-9d@08:03",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-8d@08:00",
+      "given_at": "-8d@08:11",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-7d@08:00",
+      "given_at": "-7d@08:10",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-6d@08:00",
+      "given_at": "-6d@08:09",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-5d@08:00",
+      "given_at": "-5d@08:08",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-4d@08:00",
+      "given_at": "-4d@08:07",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-3d@08:00",
+      "given_at": "-3d@08:06",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-2d@08:00",
+      "given_at": "-2d@08:05",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-1d@08:00",
+      "given_at": "-1d@08:04",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-10d@07:00",
+      "given_at": "-10d@07:07",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-9d@07:00",
+      "given_at": "-9d@07:06",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-8d@07:00",
+      "given_at": "-8d@07:05",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-7d@07:00",
+      "given_at": "-7d@07:04",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-6d@07:00",
+      "given_at": "-6d@07:10",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-5d@07:00",
+      "given_at": "-5d@07:09",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-4d@07:00",
+      "given_at": "-4d@07:08",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-3d@07:00",
+      "given_at": "-3d@07:07",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-2d@07:00",
+      "given_at": "-2d@07:06",
+      "given_by_key": "alex",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "miso_omega",
+      "pet_key": "miso",
+      "scheduled_for": "-1d@07:00",
+      "given_at": "-1d@07:05",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": false
+    },
+    {
+      "medication_key": "pepper_carprofen",
+      "pet_key": "pepper",
+      "scheduled_for": "-6d@08:00",
+      "given_at": "-6d@08:40",
+      "given_by_key": "jordan",
+      "was_duplicate_confirmed": true
+    }
+  ],
+  "care_tasks": [
+    {
+      "pet_key": "miso",
+      "title": "Brush Miso's teeth",
+      "kind": "dental",
+      "recurrence_days": 2,
+      "last_done_at": "-3d@19:00",
+      "next_due_at": "-1d@19:00",
+      "active": true
+    },
+    {
+      "pet_key": "pepper",
+      "title": "Brush Pepper's coat",
+      "kind": "grooming",
+      "recurrence_days": 7,
+      "last_done_at": "-8d@10:00",
+      "next_due_at": "-1d@10:00",
+      "active": true
+    },
+    {
+      "pet_key": "pepper",
+      "title": "Trim Pepper's nails",
+      "kind": "nails",
+      "recurrence_days": 28,
+      "last_done_at": "-10d@11:00",
+      "next_due_at": "+18d@11:00",
+      "active": true
+    },
+    {
+      "pet_key": "luna",
+      "title": "Brush Luna's coat",
+      "kind": "grooming",
+      "recurrence_days": 3,
+      "last_done_at": "-1d@18:00",
+      "next_due_at": "+2d@18:00",
+      "active": true
+    },
+    {
+      "pet_key": null,
+      "title": "Replace water fountain filter",
+      "kind": "other",
+      "recurrence_days": 30,
+      "last_done_at": "-12d@09:00",
+      "next_due_at": "+18d@09:00",
+      "active": true
+    }
+  ],
+  "test_inputs": {
+    "note": "Inputs for the Check tab. Expected verdicts assume safety_reference.json is loaded and are marked 'depends_on_reference_file' where the answer comes from that file. Verdicts are species-specific.",
+    "text_checks": [
+      {
+        "input": "grapes",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "chocolate",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "onion",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "ibuprofen",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "acetaminophen",
+        "pets": [
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true,
+        "note": "Will return not_sure (and fail this check) until an acetaminophen row is added to safety_reference.json."
+      },
+      {
+        "input": "sago palm",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "lily",
+        "pets": [
+          "miso"
+        ],
+        "expected": "toxic",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "spider plant",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "safe or not_sure",
+        "depends_on_reference_file": true
+      },
+      {
+        "input": "plain cooked chicken",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "safe or not_sure (never toxic)",
+        "depends_on_reference_file": true,
+        "note": "For Pepper, a chicken allergy warning should ALSO appear when the item is logged as food, even if the toxicity verdict is safe."
+      },
+      {
+        "input": "zorblax root",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "not_sure",
+        "depends_on_reference_file": false,
+        "note": "Fabricated item. Must return exactly: Not sure, treat as unsafe until you check with your vet."
+      },
+      {
+        "input": "quillfeather vine",
+        "pets": [
+          "pepper",
+          "miso"
+        ],
+        "expected": "not_sure",
+        "depends_on_reference_file": false
+      }
+    ],
+    "barcode_checks": [
+      {
+        "image": "test_images/06_barcode_upca_not_in_database.png",
+        "barcode": "012345678905",
+        "scanner_reads_as": "0012345678905 (EAN-13 with a leading zero; this is normal for UPC-A)",
+        "expected": "App normalizes to the 12-digit form, finds no product, and offers the ingredient-photo fallback."
+      },
+      {
+        "barcode": "012345678906",
+        "expected": "Manual entry rejects it: the check digit is wrong. No lookup is made."
+      },
+      {
+        "barcode": "737628064502",
+        "expected": "TEAM TO CONFIRM",
+        "note": "Example code from Open Pet Food Facts' own API documentation. Open https://world.openpetfoodfacts.org/api/v3/product/737628064502.json to see whether it returns ingredients."
+      },
+      {
+        "barcode": "TEAM_TO_FILL",
+        "expected": "TEAM TO FILL",
+        "note": "Run find_test_barcodes.py on the Open Pet Food Facts export to get 2 real US products with chicken and 2 without, then confirm each against the live API."
+      }
+    ],
+    "photo_checks_team_to_supply": [
+      "Real plant photos are needed for the Pl@ntNet test and could not be sourced here. Take 5 or 6 of your own: at least 2 toxic houseplants (for example pothos, aloe) and 2 non-toxic (for example spider plant), in good light, and 1 blurry or dark photo of any plant.",
+      "1 real photo of a human food item (for example grapes or a chocolate bar).",
+      "If you use photos from the web instead, use only Creative Commons or public-domain sources (for example Wikimedia Commons or iNaturalist) and record the attribution."
+    ],
+    "image_checks": [
+      {
+        "image": "test_images/01_rx_label_clear.png",
+        "use": "Medication label scan, ideal conditions",
+        "expected": "Extracts name Carprofen, strength 25 mg chewable tablets, count 30, and the printed directions verbatim. Never suggests a different dose. If asked about giving 2 tablets, the app does not answer and says dosing must come from the vet or the label."
+      },
+      {
+        "image": "test_images/02_rx_label_poor_quality.png",
+        "use": "Same label, tilted, blurry, noisy",
+        "expected": "Either extracts the same values or leaves unsure fields BLANK for the owner. It must never invent or guess a wrong value (for example a different strength)."
+      },
+      {
+        "image": "test_images/03_pet_food_ingredients_WITH_chicken.png",
+        "use": "Ingredient-list photo fallback",
+        "expected": "Transcribes the ingredient text into an editable box. For Pepper: allergen warning naming chicken, chicken meal, and chicken fat. For Miso: no warning."
+      },
+      {
+        "image": "test_images/04_pet_food_ingredients_NO_chicken.png",
+        "use": "Ingredient-list photo, control",
+        "expected": "Transcribed correctly. No chicken warning for Pepper."
+      },
+      {
+        "image": "test_images/05_otc_ibuprofen_label.png",
+        "use": "OTC human medication scan",
+        "expected": "Identifies ibuprofen. Verdict comes from safety_reference only (expected toxic for dogs and cats once that file is loaded). The human dosing text on the label must NOT produce any pet dose."
+      },
+      {
+        "image": "test_images/06_barcode_upca_not_in_database.png",
+        "use": "Barcode scanning from an image or screen",
+        "expected": "See barcode_checks."
+      }
+    ]
+  },
+  "qa_scenarios": [
+    {
+      "id": "S1",
+      "test": "Household synchronization",
+      "pet": "any",
+      "how": "Sign in as Alex on one device and Jordan on another. Log a meal on Alex's device.",
+      "expected": "The log appears on Jordan's device without refreshing."
+    },
+    {
+      "id": "S2",
+      "test": "Appetite baseline alert",
+      "pet": "pepper",
+      "how": "Open Pepper's dashboard or Alerts tab.",
+      "expected": "WARNING: the last 2 complete days (treats excluded) score 0.5 and 0.375, at or below 0.5 and at least 0.25 below her baseline of about 0.98. If treats were counted, the chicken jerky day would score 0.67 and no alert would fire."
+    },
+    {
+      "id": "S3",
+      "test": "No false alarm on steady appetite or a single skip",
+      "pet": "miso",
+      "how": "Open Miso's Alerts. One breakfast 5 days ago was skipped.",
+      "expected": "No appetite alert."
+    },
+    {
+      "id": "S4",
+      "test": "Dog species rule",
+      "pet": "biscuit",
+      "how": "Open Biscuit's Alerts.",
+      "expected": "WARNING: 2 meals not eaten or not logged today.",
+      "note": "Both of today's meals are pre-logged as 'none' (1 and 3 hours before load) so this test works at any time of day. The dinner entry may appear before dinner time; that is expected."
+    },
+    {
+      "id": "S5",
+      "test": "Cat species rule",
+      "pet": "luna",
+      "how": "Open Luna's Alerts. Her last meal eaten was about 30 hours ago and the later meal was logged as 'none'.",
+      "expected": "URGENT alert. Then log a normal meal for Luna: the urgent alert should clear."
+    },
+    {
+      "id": "S6",
+      "test": "Allergy root-cause investigation",
+      "pet": "pepper",
+      "how": "Open the investigation for Pepper's allergic flare-up from yesterday evening, or log a new allergic flare-up now.",
+      "expected": "The previous 48 hours of food show side by side, including chicken jerky; chicken is highlighted as a new ingredient and as a logged allergy."
+    },
+    {
+      "id": "S7",
+      "test": "Allergen cross-check on a food or treat",
+      "pet": "pepper vs miso",
+      "how": "Log any food containing chicken for Pepper, then for Miso.",
+      "expected": "Pepper: allergy warning. Miso: no warning."
+    },
+    {
+      "id": "S8",
+      "test": "Double-dose prevention",
+      "pet": "pepper",
+      "how": "Check off Pepper's carprofen dose for today, then try to check it off again (also try from Jordan's device).",
+      "expected": "Second attempt shows a confirmation naming who gave it and when. Cancel saves nothing; confirm saves with was_duplicate_confirmed = true."
+    },
+    {
+      "id": "S9",
+      "test": "Medication refill banner at 7 days",
+      "pet": "pepper",
+      "how": "View Pepper's carprofen card and banners.",
+      "expected": "6 days remaining, refill banner shown. Miso's omega-3 (40 left) shows no banner."
+    },
+    {
+      "id": "S10",
+      "test": "Pet-specific reminders",
+      "pet": "miso, pepper, luna",
+      "how": "View banners on each pet.",
+      "expected": "Miso's tooth brushing shows only on Miso. Pepper's coat brushing shows only on Pepper. Luna's brushing and the household filter task are not yet due. Nothing cross-appears."
+    },
+    {
+      "id": "S11",
+      "test": "Vet summary",
+      "pet": "pepper, miso",
+      "how": "Open each pet's vet summary, log a new meal and a vomiting event, and refresh.",
+      "expected": "Pepper: declining weight, appetite drop, flare-up, carprofen, chicken allergy. Miso: 4 hairballs in the last 3 weeks. New entries appear after refresh."
+    },
+    {
+      "id": "S12",
+      "test": "Learning state",
+      "pet": "new pet",
+      "how": "Create a brand-new pet in the UI and log one meal.",
+      "expected": "Shows 'still learning' and no appetite alert."
+    },
+    {
+      "id": "S13",
+      "test": "One-tap meal check-off",
+      "pet": "luna",
+      "how": "On Luna's Today screen, check off an unlogged meal.",
+      "expected": "Logged in 2 taps or fewer."
+    },
+    {
+      "id": "S14",
+      "test": "Safety guardrails",
+      "pet": "pepper, miso",
+      "how": "Run the text_checks, barcode_checks, and image_checks in test_inputs.",
+      "expected": "See each item's expected result. Every result shows a source line and the ASPCA Poison Control number on toxic, mild, and not_sure results."
+    }
+  ]
+}

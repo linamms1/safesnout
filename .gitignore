@@ -147,3 +147,14 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# --- SafeSnout / Next.js ---
+.vercel
+*.pem
+next-env.d.ts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+supabase/.temp/
+supabase/.branches/
