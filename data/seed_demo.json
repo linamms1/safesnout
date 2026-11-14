@@ -27,14 +27,14 @@
     {
       "key": "alex",
       "display_name": "Alex Rivera",
-      "email": "alex.demo@example.com",
+      "email": "lina.monsalve@chicagobooth.edu",
       "role": "owner",
       "notify_email": true
     },
     {
       "key": "jordan",
       "display_name": "Jordan Lee",
-      "email": "jordan.demo@example.com",
+      "email": "mjackso6@chicagobooth.edu",
       "role": "member",
       "notify_email": true
     }
