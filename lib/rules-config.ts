@@ -31,3 +31,9 @@ export const REALTIME_REFRESH_DEBOUNCE_MS = 250;
 
 /** Minimum touch target size in CSS pixels (accessibility rule). */
 export const MIN_TOUCH_TARGET_PX = 44;
+
+/** History tab: how many days of logs to show per pet (newest first). */
+export const HISTORY_DAYS_DEFAULT = 60;
+
+/** How long the "Undo" toast stays after logging a meal, in milliseconds. */
+export const UNDO_TOAST_MS = 8000;

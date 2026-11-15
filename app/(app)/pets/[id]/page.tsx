@@ -4,8 +4,10 @@ import { AllergyList } from "@/components/allergy-list";
 import { DeletePetButton } from "@/components/delete-pet-button";
 import { FormMessage } from "@/components/form-message";
 import { PetForm } from "@/components/pet-form";
+import { FeedingPlansCard, MedicationsCard, WeightsCard } from "@/components/pet-care-setup";
 import { PetSummaryCard } from "@/components/pet-summary-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { loadFeedingPlans, loadMedications, loadMemberNames, loadRecentWeights } from "@/lib/data";
 import { requireHousehold, requireUser } from "@/lib/household";
 import { signedPetPhotoUrl } from "@/lib/photos";
 import type { PetAllergy } from "@/lib/types";
@@ -20,15 +22,21 @@ export default async function PetPage({ params, searchParams }: PageProps<"/pets
   if (!pet) notFound();
 
   const { supabase } = await requireUser();
-  const [{ data: allergies }, photoUrl] = await Promise.all([
+  const [{ data: allergies }, photoUrl, plans, medications, weights, names] = await Promise.all([
     supabase.from("pet_allergies").select("*").eq("pet_id", pet.id).order("created_at"),
     signedPetPhotoUrl(supabase, pet.photo_url),
+    loadFeedingPlans(supabase, pet.id),
+    loadMedications(supabase, pet.id),
+    loadRecentWeights(supabase, pet.id),
+    loadMemberNames(supabase, ctx.household.id),
   ]);
 
   return (
     <div className="flex max-w-xl flex-col gap-4">
       {sp.created === "1" && <FormMessage state={{ message: `${pet.name} was added to the household.` }} />}
       {sp.saved === "1" && <FormMessage state={{ message: `${pet.name} was saved.` }} />}
+      {sp.saved === "plan" && <FormMessage state={{ message: "Feeding plan saved." }} />}
+      {sp.saved === "medication" && <FormMessage state={{ message: "Medication saved." }} />}
       <PetSummaryCard pet={pet} photoUrl={photoUrl} />
 
       <Card>
@@ -40,6 +48,10 @@ export default async function PetPage({ params, searchParams }: PageProps<"/pets
           <AllergyList petId={pet.id} petName={pet.name} allergies={(allergies ?? []) as PetAllergy[]} />
         </CardContent>
       </Card>
+
+      <FeedingPlansCard pet={pet} plans={plans} />
+      <MedicationsCard pet={pet} medications={medications} />
+      <WeightsCard pet={pet} weights={weights} names={names} timeZone={ctx.household.timezone} />
 
       <Card>
         <CardHeader>

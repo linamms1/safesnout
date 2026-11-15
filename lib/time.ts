@@ -71,3 +71,22 @@ export function isValidTimeZone(timeZone: string): boolean {
     return false;
   }
 }
+
+/** Value for an <input type="datetime-local"> ("YYYY-MM-DDTHH:mm") showing an instant in the household zone. */
+export function toLocalDateTimeInput(value: string | Date, timeZone: string): string {
+  return formatInTimeZone(value, timeZone, "yyyy-MM-dd'T'HH:mm");
+}
+
+/** UTC instant for a "YYYY-MM-DDTHH:mm" wall-clock value entered in the household zone. null if malformed. */
+export function fromLocalDateTimeInput(value: string, timeZone: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value.trim());
+  if (!m) return null;
+  const [, y, mo, d, h, mi] = m.map(Number);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59) return null;
+  return zonedWallTimeToUtc(y, mo - 1, d, h, mi, timeZone);
+}
+
+/** ISO instant `days` days before `now`. */
+export function daysAgoIso(days: number, now: Date = new Date()): string {
+  return new Date(now.getTime() - days * 24 * 60 * 60 * 1000).toISOString();
+}

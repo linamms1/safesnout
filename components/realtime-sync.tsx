@@ -52,6 +52,18 @@ export function RealtimeSync({ householdId }: { householdId: string }) {
       { event: "UPDATE", schema: "public", table: "households", filter: `id=eq.${householdId}` },
       refresh,
     );
+    // SUBSCRIBED arrives before the server is streaming database changes. Only mark
+    // the screen live once Postgres changes are flowing, and refresh once then so any
+    // change made between the server render and this moment is not missed.
+    channel = channel.on("system", {}, (payload: { extension?: string; status?: string }) => {
+      if (payload?.extension !== "postgres_changes") return;
+      if (payload.status === "ok") {
+        document.documentElement.dataset.realtime = "on";
+        refresh();
+      } else {
+        document.documentElement.dataset.realtime = "error";
+      }
+    });
 
     let cancelled = false;
     // Make sure Realtime uses the signed-in user's token so RLS lets events through.
@@ -59,7 +71,9 @@ export function RealtimeSync({ householdId }: { householdId: string }) {
       if (cancelled) return;
       if (data.session) supabase.realtime.setAuth(data.session.access_token);
       channel.subscribe((status) => {
-        if (status === "SUBSCRIBED") document.documentElement.dataset.realtime = "on";
+        if (status === "SUBSCRIBED" && document.documentElement.dataset.realtime !== "on") {
+          document.documentElement.dataset.realtime = "connecting";
+        }
         if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") document.documentElement.dataset.realtime = "error";
       });
     });
