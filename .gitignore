@@ -158,3 +158,6 @@ next-env.d.ts
 /playwright/.cache/
 supabase/.temp/
 supabase/.branches/
+
+# Open Pet Food Facts bulk export (used by scripts/find_test_barcodes.py)
+openpetfoodfacts-products.jsonl.gz

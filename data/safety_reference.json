@@ -1,0 +1,1868 @@
+{
+  "_meta": {
+    "name": "SafeSnout safety_reference v0.1 (BioVet core only)",
+    "status": "PARTIAL. Contains the vet-reviewed BioVet core (101 items). Known gaps are listed below and must be filled before the safety checker is considered adequate.",
+    "attribution_required": "Data: BioVet veterinary clinic network, bio.vet (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Show this on an About / Data Sources screen in the app.",
+    "upstream": {
+      "repo": "https://github.com/Bio-Vet/pet-food-safety",
+      "version": "1.3.0",
+      "upstream_updated": "2026-09-18",
+      "retrieved": "2026-11-12",
+      "license": "CC-BY-4.0"
+    },
+    "mapping": {
+      "verdicts": "danger -> toxic; caution -> mild (treat as 'use caution / avoid or limit', never as safe); safe -> non_toxic; missing species -> unknown",
+      "categories": "food->food, plant->plant, medication->human_medication (covers OTC and prescription human drugs), household->household",
+      "genus": "Derived from scientific_name: every capitalized genus word, including ones in parentheses. Used only for genus-level matching, which may produce toxic or mild but NEVER non_toxic.",
+      "source_name_and_url": "Primary source = first of ASPCA, Merck Veterinary Manual, FDA, then BioVet. Other source URLs are appended to notes.",
+      "omitted": "toxic_dose figures were intentionally left out (a number can be misread as a safe threshold). Russian-language fields and other species (rabbit, rodent, bird, reptile) were dropped. symptoms is null because the upstream data has no symptoms field."
+    },
+    "loader_rules": [
+      "Upsert rows by 'key' so reloading does not create duplicates. 'key' is loader-only; strip it before inserting.",
+      "Skip and report any row with no source_name or source_url (rule 3: every verdict must show a source).",
+      "unknown for a species means 'not assessed' and must produce the not_sure verdict, never safe."
+    ],
+    "known_gaps": {
+      "human_medication": "Only 4 rows (ibuprofen/naproxen/diclofenac group, aspirin, nasal decongestant drops, isoniazid). MISSING: acetaminophen/paracetamol, diphenhydramine, pseudoephedrine, melatonin, vitamin D, iron, antidepressants, ADHD medications, loperamide, omeprazole, cetirizine, gabapentin, tramadol, zinc, xylitol-containing products.",
+      "food": "MISSING: nutmeg, peanut butter, tuna, salmon, corn, beef, almonds, peanuts, cinnamon, honey, fat trimmings.",
+      "plant": "Only 44 plants in this file. The Phase 3 in-app ASPCA importer adds roughly 1,500 plant names grouped by scientific name, with explicit toxic/non-toxic labels per species but no symptoms, toxic principles, or plant-page links. MISSING examples in this file: parlor palm, money tree, cast iron plant, fiddle leaf fig, catnip, rosemary, lavender, marigold, lilac, foxglove, mistletoe, castor bean, lantana, string of pearls, calathea, bamboo, hosta.",
+      "household": "MISSING: pesticides, slug bait, fertilizer, candles/potpourri, batteries, paint.",
+      "note": "Gaps do NOT cause unsafe results: an item with no row returns not_sure. They cause too many 'not sure' answers, which is what the data-sufficiency test measures."
+    }
+  },
+  "rows": [
+    {
+      "key": "grapes-raisins",
+      "category": "food",
+      "common_names": [
+        "grapes",
+        "raisins"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Unidentified nephrotoxin (tartaric acid suspected)",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Even a small amount can cause acute kidney failure in dogs and cats. No safe dose is known — any amount is dangerous. For rabbits and rodents only as a rare sugary treat. Evidence level: consensus. Additional sources: https://www.merckvetmanual.com/toxicology/food-hazards/food-hazards-in-animals; https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-yagody/"
+    },
+    {
+      "key": "chocolate-cocoa",
+      "category": "food",
+      "common_names": [
+        "chocolate",
+        "cocoa"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Theobromine and caffeine (methylxanthines)",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals",
+      "notes": "Theobromine is toxic: vomiting, arrhythmia, seizures. Dark chocolate is more dangerous than milk chocolate. If ingested — see a veterinarian immediately. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-sladkoe/"
+    },
+    {
+      "key": "onion-garlic-leek",
+      "category": "food",
+      "common_names": [
+        "onion",
+        "garlic",
+        "leek",
+        "chives"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Organosulfur compounds (n-propyl disulfide) — oxidative damage to red blood cells",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Destroys red blood cells causing hemolytic anemia. Dangerous in any form: raw, cooked, powdered, in prepared dishes and baby food. Evidence level: consensus. Additional sources: https://www.merckvetmanual.com/toxicology/food-hazards/food-hazards-in-animals"
+    },
+    {
+      "key": "xylitol",
+      "category": "food",
+      "common_names": [
+        "xylitol",
+        "sugar-free gum",
+        "sweetener E967"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "mild",
+      "toxic_principle": "Xylitol — massive insulin release (hypoglycemia), hepatic necrosis in dogs",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs",
+      "notes": "In dogs xylitol triggers a rapid blood-sugar crash and liver failure — hours matter. Found in chewing gum, sugar-free sweets and some toothpastes. Evidence level: consensus."
+    },
+    {
+      "key": "avocado",
+      "category": "food",
+      "common_names": [
+        "avocado"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Persin; the pit is also an obstruction hazard",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Persin is toxic to many animals; the pit adds an intestinal-obstruction risk. For birds and rabbits avocado is deadly even in small amounts. Evidence level: consensus."
+    },
+    {
+      "key": "alcohol",
+      "category": "food",
+      "common_names": [
+        "alcohol",
+        "beer",
+        "wine"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Ethanol — CNS and respiratory depression",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Toxic even in small doses: respiratory depression, coma. Never, in any form. Evidence level: consensus."
+    },
+    {
+      "key": "caffeine",
+      "category": "food",
+      "common_names": [
+        "coffee",
+        "caffeine",
+        "energy drinks",
+        "tea"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Caffeine (methylxanthine) — cardiotoxic",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Caffeine is a cardiac toxin for animals: tachycardia, tremors, seizures. Evidence level: consensus."
+    },
+    {
+      "key": "raw-yeast-dough",
+      "category": "food",
+      "common_names": [
+        "raw yeast dough",
+        "dough"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Fermentation: gastric distension plus ethanol production",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Dough keeps rising in the stomach: bloat plus fermentation ethanol. Baked bread is a separate question — raw dough is dangerous. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-hleb/"
+    },
+    {
+      "key": "cooked-bones",
+      "category": "food",
+      "common_names": [
+        "bones",
+        "chicken bones",
+        "cooked bones"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "toxic",
+      "toxic_principle": "Mechanical hazard: splinters, perforation, obstruction",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-kosti-shei-traheyu/",
+      "notes": "Cooked and hollow bones splinter and can perforate the gut. Dogs: only large raw bones under supervision. Cats: no bones at all. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "milk",
+      "category": "food",
+      "common_names": [
+        "milk"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Lactose intolerance in most adult animals",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Most adult animals stop producing lactase — result is diarrhea. Cow's milk is no substitute for mother's milk in kittens and puppies either. Evidence level: consensus. Additional sources: https://bio.vet/wiki/pitanie/koshki/mozhno-li-koshke-moloko/; https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-moloko/"
+    },
+    {
+      "key": "cheese-dairy",
+      "category": "food",
+      "common_names": [
+        "cheese",
+        "cottage cheese",
+        "kefir",
+        "fermented dairy"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-syr-i-molochnoe/",
+      "notes": "A little low-fat unsalted cheese or cottage cheese is an acceptable treat; fatty and salty cheeses are not. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "fish-raw",
+      "category": "food",
+      "common_names": [
+        "fish",
+        "raw fish"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Parasites in raw freshwater fish; thiaminase (vitamin B1 deficiency) on a constant fish diet",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-rybu/",
+      "notes": "Cooked boneless sea fish occasionally is fine; raw river fish carries parasites, and a constant fish diet causes thiamine deficiency in cats. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "liver-offal",
+      "category": "food",
+      "common_names": [
+        "liver",
+        "offal",
+        "chicken liver"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Vitamin A excess (hypervitaminosis A) when overfed",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-pechen-i-subprodukty/",
+      "notes": "Useful in moderation; excess liver causes hypervitaminosis A, especially in cats. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "nuts-macadamia",
+      "category": "food",
+      "common_names": [
+        "nuts",
+        "macadamia",
+        "walnuts"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "mild",
+      "toxic_principle": "Macadamia: unidentified toxin (weakness, hyperthermia in dogs); other nuts: fat, salt, obstruction risk",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Macadamia nuts are toxic to dogs; other nuts mean fat, salt and obstruction risk. Cats do not need nuts at all. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-orehi/"
+    },
+    {
+      "key": "eggs-raw",
+      "category": "food",
+      "common_names": [
+        "raw egg",
+        "egg"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Raw: Salmonella risk and avidin (biotin binding)",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-syroe-yaytso/",
+      "notes": "A boiled egg is good occasional protein; raw eggs carry Salmonella and avidin. No more than 1–2 per week. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "pork-raw-meat",
+      "category": "food",
+      "common_names": [
+        "pork",
+        "raw meat",
+        "ground meat"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Raw pork: Aujeszky's disease (pseudorabies) and parasites",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-svininu-i-syroe-myaso/",
+      "notes": "Raw pork carries Aujeszky's disease and parasite risk. Feed meat cooked or after deep freezing. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "sweets-sugar",
+      "category": "food",
+      "common_names": [
+        "sweets",
+        "candy",
+        "cake",
+        "cookies"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-sladkoe/",
+      "notes": "Sugar leads to obesity and diabetes; chocolate and xylitol in sweets are outright toxic. Pets should not get sweets. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "grains-porridge",
+      "category": "food",
+      "common_names": [
+        "rice",
+        "porridge",
+        "buckwheat",
+        "oatmeal",
+        "pasta"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-ris-i-kashi/",
+      "notes": "For dogs rice and buckwheat are a normal diet component. Cats are obligate carnivores — grains only as a minor additive. Rabbits and rodents must not get grain porridge: it disrupts the gut. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "vegetables",
+      "category": "food",
+      "common_names": [
+        "cabbage",
+        "cucumber",
+        "zucchini",
+        "pumpkin",
+        "carrot",
+        "vegetables"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-kapustu-i-ovoshchi/",
+      "notes": "Zucchini, pumpkin, carrot and cucumber are fine in small amounts. Cabbage — with caution (gas); onion is never a vegetable option. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "berries",
+      "category": "food",
+      "common_names": [
+        "blueberries",
+        "strawberries",
+        "raspberries",
+        "berries"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-yagody/",
+      "notes": "Blueberries are a safe treat, a couple of berries at a time. Grapes and raisins are the deadly exception. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "apple-banana-pear",
+      "category": "food",
+      "common_names": [
+        "apple",
+        "banana",
+        "pear"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "mild",
+      "toxic_principle": "Apple seeds contain cyanogenic glycosides — remove",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-kapustu-i-ovoshchi/",
+      "notes": "A slice without seeds and core is fine. Apple seeds contain cyanogenic compounds — remove them. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "bread",
+      "category": "food",
+      "common_names": [
+        "bread",
+        "buns",
+        "pastry"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/mozhno-li-koshke-hleb/",
+      "notes": "A piece of dried bread does no harm but has zero benefit. Fresh pastry and raw dough are harmful and dangerous. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "salty-processed",
+      "category": "food",
+      "common_names": [
+        "salt",
+        "salty snacks",
+        "chips",
+        "sausage",
+        "hot dogs"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Sodium overload; spices and preservatives irritate the GI tract",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Salted and smoked foods strain kidneys and heart; spices irritate the gut. Sausage is not pet food. Evidence level: consensus."
+    },
+    {
+      "key": "mushrooms",
+      "category": "food",
+      "common_names": [
+        "mushrooms"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Wild mushrooms: amatoxins and others, species-dependent",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Store champignons are minimally toxic, but any wild mushroom can be lethal — simpler to ban them all. Evidence level: consensus."
+    },
+    {
+      "key": "potato",
+      "category": "food",
+      "common_names": [
+        "potato"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Raw/green potato: solanine",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-kapustu-i-ovoshchi/",
+      "notes": "Boiled potato is empty carbs, fine occasionally. Raw and green potato contains toxic solanine. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "tomato-eggplant",
+      "category": "food",
+      "common_names": [
+        "tomato",
+        "eggplant"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Green parts of nightshades: solanine",
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-kapustu-i-ovoshchi/",
+      "notes": "A small amount of ripe fruit is acceptable; green parts and foliage of nightshades contain solanine. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "citrus",
+      "category": "food",
+      "common_names": [
+        "citrus",
+        "orange",
+        "tangerine",
+        "lemon"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Essential oils and psoralens irritate the GI tract",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Essential oils irritate the gut; many animals cannot tolerate them. One segment is not a catastrophe, but better not to encourage. Evidence level: typical."
+    },
+    {
+      "key": "watermelon-melon",
+      "category": "food",
+      "common_names": [
+        "watermelon",
+        "melon"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-yagody/",
+      "notes": "Flesh without seeds and rind is a safe seasonal treat in small amounts. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "chicken-turkey",
+      "category": "food",
+      "common_names": [
+        "chicken",
+        "boiled chicken",
+        "turkey"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/sobaki/mozhno-li-davat-sobake-kosti/",
+      "notes": "Boiled, without bones, skin or spices — good protein. Poultry bones are dangerous (see \"bones\"). Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "hay-grass",
+      "category": "food",
+      "common_names": [
+        "hay",
+        "grass"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "unknown",
+      "cat_status": "unknown",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/uslugi/gryzuny/lechenie-krolikov.html",
+      "notes": "For rabbits and rodents hay is the FOUNDATION of the diet and must always be available. For herbivorous reptiles — part of the diet depending on species. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "leafy-greens",
+      "category": "food",
+      "common_names": [
+        "leafy greens",
+        "romaine",
+        "cilantro",
+        "dill",
+        "parsley",
+        "basil",
+        "dandelion"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/uslugi/gryzuny/lechenie-krolikov.html",
+      "notes": "Dark leafy greens are the best \"vegetables\" for rabbits, rodents and herbivorous reptiles. Introduce gradually. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "iceberg-lettuce",
+      "category": "food",
+      "common_names": [
+        "iceberg lettuce"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "unknown",
+      "cat_status": "unknown",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/uslugi/gryzuny/lechenie-krolikov.html",
+      "notes": "Almost pure water: no nutritional value; in quantity may cause diarrhea in rabbits. Prefer romaine and dark greens. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "sunflower-seeds",
+      "category": "food",
+      "common_names": [
+        "sunflower seeds"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "unknown",
+      "cat_status": "unknown",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/uslugi/ptitsy/lechenie-popugaev.html",
+      "notes": "A fatty treat: for parrots — tiny amounts (never a diet staple), for rabbits — none at all (GI stasis risk). Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "raw-beans",
+      "category": "food",
+      "common_names": [
+        "raw beans",
+        "kidney beans",
+        "legumes"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "unknown",
+      "toxic_principle": "Phytohaemagglutinin (phasin) in raw beans",
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Raw beans contain phasin — lethal for birds. Cooked legumes are a separate species-dependent question. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "fruit-pits",
+      "category": "food",
+      "common_names": [
+        "fruit pits",
+        "stone-fruit kernels",
+        "apple seeds"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Cyanogenic glycosides (amygdalin) in kernels and seeds",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "Kernels of cherry, apricot and peach pits and apple seeds contain cyanogenic compounds. Flesh is fine — remove pits and seeds. Evidence level: consensus."
+    },
+    {
+      "key": "spinach",
+      "category": "food",
+      "common_names": [
+        "spinach"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Oxalates bind calcium",
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Oxalates bind calcium — for reptiles and rabbits only occasionally; animals with urolithiasis must not have it. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "rhubarb",
+      "category": "food",
+      "common_names": [
+        "rhubarb"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Soluble oxalates (especially leaves) — kidney damage",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Rhubarb leaves have a high oxalate concentration: kidney damage. Give to no one. Evidence level: consensus."
+    },
+    {
+      "key": "cross-species-pet-food",
+      "category": "food",
+      "common_names": [
+        "cat food (for other species)",
+        "dog food (for other species)"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "unknown",
+      "cat_status": "unknown",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Food formulated for another species is not balanced for your pet: meat-based foods are forbidden for rabbits; for others it must not become a system. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "muesli-mixes",
+      "category": "food",
+      "common_names": [
+        "muesli mixes",
+        "grain mixes with additives"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "unknown",
+      "cat_status": "unknown",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/uslugi/gryzuny/lechenie-krolikov.html",
+      "notes": "Pretty muesli mixes are sugar and grains: the rabbit picks the tasty bits and ends up imbalanced. The diet base is hay and pellets. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "lily",
+      "category": "plant",
+      "common_names": [
+        "lily",
+        "daylily"
+      ],
+      "scientific_name": "Lilium spp., Hemerocallis spp.",
+      "genus": [
+        "Lilium",
+        "Hemerocallis"
+      ],
+      "dog_status": "mild",
+      "cat_status": "toxic",
+      "toxic_principle": "Unknown nephrotoxin — all parts, pollen and vase water included",
+      "symptoms": null,
+      "source_name": "FDA (via BioVet dataset)",
+      "source_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+      "notes": "LETHAL to cats: acute kidney failure even from pollen or vase water. Any lily contact — see a veterinarian immediately, do not wait for symptoms. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/lilii-yadovity-dlya-koshek/"
+    },
+    {
+      "key": "tulip-hyacinth",
+      "category": "plant",
+      "common_names": [
+        "tulip",
+        "hyacinth"
+      ],
+      "scientific_name": "Tulipa spp., Hyacinthus orientalis",
+      "genus": [
+        "Tulipa",
+        "Hyacinthus"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Tulipalin A/B, allergenic lactones — concentrated in bulbs",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Toxic, especially the bulbs (dogs dig them up): vomiting, drooling, arrhythmia. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/koshka-est-cvety-iz-buketa/"
+    },
+    {
+      "key": "daffodil",
+      "category": "plant",
+      "common_names": [
+        "daffodil",
+        "narcissus"
+      ],
+      "scientific_name": "Narcissus spp.",
+      "genus": [
+        "Narcissus"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Lycorine, especially in bulbs",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Lycorine, concentrated in bulbs: severe vomiting, seizures at high doses. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/koshka-est-cvety-iz-buketa/"
+    },
+    {
+      "key": "azalea-rhododendron",
+      "category": "plant",
+      "common_names": [
+        "azalea",
+        "rhododendron"
+      ],
+      "scientific_name": "Rhododendron spp.",
+      "genus": [
+        "Rhododendron"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Grayanotoxins",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Grayanotoxins: even a few leaves cause vomiting, weakness, bradycardia, and a drop in blood pressure; coma is possible. One of the genuinely dangerous houseplants/garden plants — if eaten, go straight to the clinic. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/azalea; https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "oleander",
+      "category": "plant",
+      "common_names": [
+        "oleander"
+      ],
+      "scientific_name": "Nerium oleander",
+      "genus": [
+        "Nerium"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Cardiac glycosides (oleandrin)",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "One of the most poisonous ornamental shrubs: cardiac glycosides, lethal to all species. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "dieffenbachia",
+      "category": "plant",
+      "common_names": [
+        "dieffenbachia",
+        "dumb cane"
+      ],
+      "scientific_name": "Dieffenbachia spp.",
+      "genus": [
+        "Dieffenbachia"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Insoluble calcium oxalate raphides",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Calcium oxalates: chewing causes severe mouth pain and swelling, drooling, and possible throat swelling with risk of choking. One of the most common houseplant poisonings in cats and puppies. If your pet has chewed it, wipe out the mouth, offer water, and go to the vet right away. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dieffenbachia; https://bio.vet/wiki/voprosy/monstera-i-aroidnye-yadovity-li/"
+    },
+    {
+      "key": "monstera-philodendron",
+      "category": "plant",
+      "common_names": [
+        "monstera",
+        "philodendron"
+      ],
+      "scientific_name": "Monstera deliciosa, Philodendron spp.",
+      "genus": [
+        "Monstera",
+        "Philodendron"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Insoluble calcium oxalates",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Calcium oxalates: burning in the mouth, drooling, vomiting when leaves are chewed. Usually limited to irritation; an exam is warranted if the animal refuses food. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/monstera-i-aroidnye-yadovity-li/"
+    },
+    {
+      "key": "peace-lily",
+      "category": "plant",
+      "common_names": [
+        "peace lily",
+        "spathiphyllum"
+      ],
+      "scientific_name": "Spathiphyllum spp.",
+      "genus": [
+        "Spathiphyllum"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Insoluble calcium oxalates",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Calcium oxalates: burning and irritation of the mouth, drooling, vomiting. There is usually no systemic poisoning, but an animal with mouth pain and loss of appetite should be seen by a vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/monstera-i-aroidnye-yadovity-li/"
+    },
+    {
+      "key": "snake-plant",
+      "category": "plant",
+      "common_names": [
+        "snake plant",
+        "sansevieria"
+      ],
+      "scientific_name": "Dracaena trifasciata (Sansevieria)",
+      "genus": [
+        "Dracaena",
+        "Sansevieria"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Saponins",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Saponins: nausea, vomiting, and diarrhea from eating the leaves. Toxicity is moderate; the main thing is not to let them chew on it regularly. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "aloe",
+      "category": "plant",
+      "common_names": [
+        "aloe",
+        "aloe vera"
+      ],
+      "scientific_name": "Aloe vera",
+      "genus": [
+        "Aloe"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Anthraquinone glycosides (aloin) in the latex layer",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Anthraquinones and saponins in the leaf skin: vomiting, diarrhea, lethargy; the gel inside the leaf is mildly toxic. Don't use aloe to \"treat\" your pet — the irritation outweighs any benefit. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/aloe; https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "ficus",
+      "category": "plant",
+      "common_names": [
+        "ficus",
+        "rubber plant"
+      ],
+      "scientific_name": "Ficus spp.",
+      "genus": [
+        "Ficus"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Irritant milky sap (ficin)",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Milky sap (ficin): irritation of skin and mucous membranes, drooling, vomiting; sensitive animals may develop dermatitis. Severe poisoning is rare. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "zz-plant",
+      "category": "plant",
+      "common_names": [
+        "ZZ plant",
+        "zamioculcas"
+      ],
+      "scientific_name": "Zamioculcas zamiifolia",
+      "genus": [
+        "Zamioculcas"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Insoluble calcium oxalates",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Calcium oxalates in all parts of the plant: irritation of mucous membranes, drooling, vomiting. Severe poisoning is rare; keep it out of reach, and see a vet for persistent vomiting. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/monstera-i-aroidnye-yadovity-li/"
+    },
+    {
+      "key": "ivy",
+      "category": "plant",
+      "common_names": [
+        "ivy",
+        "english ivy"
+      ],
+      "scientific_name": "Hedera helix",
+      "genus": [
+        "Hedera"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Triterpenoid saponins (hederagenin), leaves more toxic than berries",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Saponins, concentrated mostly in the leaves: drooling, vomiting, diarrhea, and abdominal pain with a large amount eaten. Contact with the sap can irritate the skin. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/english-ivy-0; https://bio.vet/wiki/voprosy/gryzuny/yadovitye-rasteniya-dlya-krolikov/"
+    },
+    {
+      "key": "cyclamen",
+      "category": "plant",
+      "common_names": [
+        "cyclamen"
+      ],
+      "scientific_name": "Cyclamen spp.",
+      "genus": [
+        "Cyclamen"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Terpenoid saponins, concentrated in tubers",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Triterpenoid saponins, concentrated mostly in the tubers: severe vomiting, diarrhea, and, if a tuber is eaten, heart rhythm disturbances and seizures. If a dog digs up and eats a tuber, go to the clinic immediately. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cyclamen; https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "kalanchoe",
+      "category": "plant",
+      "common_names": [
+        "kalanchoe"
+      ],
+      "scientific_name": "Kalanchoe spp.",
+      "genus": [
+        "Kalanchoe"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Bufadienolides (cardiac toxins)",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Contains bufadienolides — cardiac toxins: vomiting, diarrhea, and at high doses, heart rhythm disturbances. A folk \"medicinal\" plant, but dangerous for pets. If eaten, go to the clinic — don't just watch and wait. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/kalanchoe; https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "euphorbia-poinsettia",
+      "category": "plant",
+      "common_names": [
+        "poinsettia"
+      ],
+      "scientific_name": "Euphorbia spp.",
+      "genus": [
+        "Euphorbia"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Irritant milky latex",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Its \"deadly\" reputation is greatly exaggerated: the milky sap irritates the mouth and stomach — drooling, a single bout of vomiting. Serious poisoning is a rarity, but don't let pets chew on it regardless. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/poinsettia"
+    },
+    {
+      "key": "sago-palm",
+      "category": "plant",
+      "common_names": [
+        "sago palm",
+        "cycad"
+      ],
+      "scientific_name": "Cycas revoluta",
+      "genus": [
+        "Cycas"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Cycasin — severe hepatotoxin",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Cycasin: severe liver damage with high mortality. All parts, seeds most of all. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "lily-of-the-valley",
+      "category": "plant",
+      "common_names": [
+        "lily of the valley"
+      ],
+      "scientific_name": "Convallaria majalis",
+      "genus": [
+        "Convallaria"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Cardiac glycosides (convallatoxin)",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Cardiac glycosides: vomiting, bradycardia, arrhythmias — both the bouquet and its water are dangerous. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/koshka-est-cvety-iz-buketa/"
+    },
+    {
+      "key": "hydrangea",
+      "category": "plant",
+      "common_names": [
+        "hydrangea"
+      ],
+      "scientific_name": "Hydrangea macrophylla",
+      "genus": [
+        "Hydrangea"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Cyanogenic glycosides in leaves and buds",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Cyanogenic glycosides in leaves and buds: vomiting, lethargy when eaten. Evidence level: typical. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "chrysanthemum",
+      "category": "plant",
+      "common_names": [
+        "chrysanthemum"
+      ],
+      "scientific_name": "Chrysanthemum spp.",
+      "genus": [
+        "Chrysanthemum"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Pyrethrins",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Pyrethrins: drooling, vomiting, wobbliness — especially in cats. Evidence level: typical. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "geranium",
+      "category": "plant",
+      "common_names": [
+        "geranium",
+        "pelargonium"
+      ],
+      "scientific_name": "Pelargonium spp.",
+      "genus": [
+        "Pelargonium"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Essential oils (geraniol, linalool)",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Geraniol and linalool: vomiting and reduced appetite in cats and dogs, dermatitis on contact. The toxicity level is moderate. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "autumn-crocus",
+      "category": "plant",
+      "common_names": [
+        "autumn crocus",
+        "colchicum"
+      ],
+      "scientific_name": "Colchicum autumnale",
+      "genus": [
+        "Colchicum"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Colchicine",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Colchicine: bloody vomiting, multi-organ failure. One of the most dangerous garden plants. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/koshka-est-cvety-iz-buketa/"
+    },
+    {
+      "key": "yew",
+      "category": "plant",
+      "common_names": [
+        "yew"
+      ],
+      "scientific_name": "Taxus spp.",
+      "genus": [
+        "Taxus"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Taxine alkaloids — cardiac arrest",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Taxines: cardiac arrest, minutes matter. Branches and needles are dangerous even dried. Evidence level: consensus. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "dracaena",
+      "category": "plant",
+      "common_names": [
+        "dracaena"
+      ],
+      "scientific_name": "Dracaena spp.",
+      "genus": [
+        "Dracaena"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Saponins",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Saponins: vomiting (sometimes with blood), drooling, and in cats — dilated pupils and unsteadiness. It usually resolves on its own, but repeated vomiting and lethargy call for a vet visit. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "spider-plant",
+      "category": "plant",
+      "common_names": [
+        "spider plant",
+        "chlorophytum"
+      ],
+      "scientific_name": "Chlorophytum comosum",
+      "genus": [
+        "Chlorophytum"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "According to the ASPCA it is non-toxic to cats and dogs. Cats are drawn to the grass-like leaves — overeating can cause a one-off bout of vomiting, which is not poisoning. One of the safest houseplants for cat owners. Evidence level: clinic-reviewed. Additional sources: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/spider-plant; https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/"
+    },
+    {
+      "key": "cat-grass",
+      "category": "plant",
+      "common_names": [
+        "cat grass",
+        "oat grass",
+        "sprouted oats"
+      ],
+      "scientific_name": "Avena sativa",
+      "genus": [
+        "Avena"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/",
+      "notes": "Purpose-grown grass is safe entertainment and fibre. Do not offer wild sedge: its stiff blades stick to the throat and cause irritation. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "orchid",
+      "category": "plant",
+      "common_names": [
+        "orchid",
+        "phalaenopsis"
+      ],
+      "scientific_name": "Phalaenopsis spp.",
+      "genus": [
+        "Phalaenopsis"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "The moth orchid is non-toxic to cats and dogs. The only real danger is the fertilizer or feeding sticks in the pot — keep those out of reach. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/mozhno-li-derzhat-orhideyu/"
+    },
+    {
+      "key": "african-violet",
+      "category": "plant",
+      "common_names": [
+        "african violet",
+        "saintpaulia"
+      ],
+      "scientific_name": "Saintpaulia ionantha",
+      "genus": [
+        "Saintpaulia"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "According to the ASPCA, the African violet is non-toxic to cats and dogs. A single chewed leaf is not dangerous; regular grazing harms the plant more than the pet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/"
+    },
+    {
+      "key": "sedge-wild-grass",
+      "category": "plant",
+      "common_names": [
+        "sedge",
+        "wild street grass"
+      ],
+      "scientific_name": "Carex spp.",
+      "genus": [
+        "Carex"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "BioVet veterinary clinic network (via BioVet dataset)",
+      "source_url": "https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/",
+      "notes": "Wild sedge is not recommended: its stiff blades stick to the throat and cause irritation. Offer sprouted oats or store-bought cat grass instead. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "wheat",
+      "category": "food",
+      "common_names": [
+        "wheat",
+        "wheat porridge",
+        "bulgur"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Not toxic, but wheat is a common food allergen in dogs and simply surplus carbohydrate for an obligate carnivore like the cat. Fine for rodents and birds as grain. Itching or loose stool — discuss grains with a veterinarian first. Evidence level: consensus."
+    },
+    {
+      "key": "barley",
+      "category": "food",
+      "common_names": [
+        "barley",
+        "pearl barley",
+        "barley porridge"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Barley is not poisonous, but it is hard to digest for cats and some dogs react with skin and stool problems. Grain suits birds and rodents. Note for Russian readers: «ячмень» also means a stye on the eyelid — that is inflammation, not food, and needs a veterinarian. Evidence level: consensus."
+    },
+    {
+      "key": "lychee",
+      "category": "food",
+      "common_names": [
+        "lychee",
+        "litchi"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Unripe fruit and seed — hypoglycin A / MCPG (documented in humans); pit is also a choking and obstruction hazard",
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Ripe flesh without skin and pit is usually harmless in small amounts, but the pit and unripe fruit are toxic, and sweet fruit is not needed by pets at all. If the pet swallowed a pit or ate several fruits — call a veterinarian. Evidence level: consensus."
+    },
+    {
+      "key": "alstroemeria",
+      "category": "plant",
+      "common_names": [
+        "alstroemeria",
+        "Peruvian lily"
+      ],
+      "scientific_name": "Alstroemeria",
+      "genus": [
+        "Alstroemeria"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/peruvian-lily",
+      "notes": "Alstroemeria (\"Peruvian lily\") is NOT a true lily and is not lethal to cats: it is considered mildly toxic. The sap can irritate skin and mucous membranes, and eating it may cause mild GI upset. Don't confuse it with Lilium/Hemerocallis lilies, which are lethally toxic to cats. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/lilii-yadovity-dlya-koshek/"
+    },
+    {
+      "key": "rose",
+      "category": "plant",
+      "common_names": [
+        "rose"
+      ],
+      "scientific_name": "Rosa",
+      "genus": [
+        "Rosa"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/rose",
+      "notes": "Roses are not toxic. The danger is the thorns (mouth and paw injuries) and treatments used on cut flowers: bouquet roses may be sprayed with pesticides and preservatives — don't let pets drink the vase water. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "peony",
+      "category": "plant",
+      "common_names": [
+        "peony"
+      ],
+      "scientific_name": "Paeonia",
+      "genus": [
+        "Paeonia"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/peony",
+      "notes": "Peonies contain paeonol — eating them causes vomiting and diarrhea, but serious poisoning is uncommon. Keep bouquets out of reach, especially from kittens and puppies that chew on everything. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "eucalyptus",
+      "category": "plant",
+      "common_names": [
+        "eucalyptus"
+      ],
+      "scientific_name": "Eucalyptus",
+      "genus": [
+        "Eucalyptus"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/eucalyptus",
+      "notes": "Eucalyptus (branches in bouquets, the essential oil, and \"eucalyptus shower\" products) is toxic: eucalyptol causes drooling, vomiting, and weakness; the oil is especially dangerous for cats, which lack the enzyme to process it. An oil diffuser in a room with a cat is also a risk. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "mimosa",
+      "category": "plant",
+      "common_names": [
+        "mimosa",
+        "silver wattle",
+        "acacia"
+      ],
+      "scientific_name": "Acacia dealbata",
+      "genus": [
+        "Acacia"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "The \"mimosa\" from spring bouquets — silver wattle — is not toxic to cats or dogs. The pollen may irritate the airways of sensitive animals; it's still best not to let them chew the branches themselves — the fibers are coarse. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "euphorbia",
+      "category": "plant",
+      "common_names": [
+        "euphorbia",
+        "spurge"
+      ],
+      "scientific_name": "Euphorbia",
+      "genus": [
+        "Euphorbia"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "notes": "Caustic milky sap: burns to mucous membranes, drooling, vomiting; if it gets in the eyes, keratitis can result. Keep all euphorbias out of pets' reach; if eaten, rinse the mouth and go to the vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "ibuprofen-nsaids",
+      "category": "human_medication",
+      "common_names": [
+        "ibuprofen",
+        "human NSAIDs",
+        "diclofenac",
+        "naproxen"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Human NSAIDs — gastric ulceration, kidney failure",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/toxicities-from-human-drugs/analgesics-toxicosis-in-animals",
+      "notes": "Human anti-inflammatories cause stomach ulcers and kidney failure in pets. There are veterinary NSAIDs with safe dosing — never share your own painkillers. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "aspirin",
+      "category": "human_medication",
+      "common_names": [
+        "aspirin",
+        "acetylsalicylic acid"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Salicylates — GI bleeding; cats metabolize extremely slowly",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/toxicities-from-human-drugs/analgesics-toxicosis-in-animals",
+      "notes": "Causes gastric bleeding; especially dangerous for cats (very slow elimination). Only a vet may prescribe salicylates, at veterinary doses. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "antifreeze",
+      "category": "household",
+      "common_names": [
+        "antifreeze",
+        "ethylene glycol"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Ethylene glycol — crystalluria, acute kidney failure; sweet taste attracts animals",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/ethylene-glycol-toxicosis/ethylene-glycol-toxicosis-in-animals",
+      "notes": "One of the deadliest household poisons: tastes sweet, a couple of licks from a puddle can kill a cat. The antidote works only in the first hours — go to a clinic IMMEDIATELY. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "rodenticide",
+      "category": "household",
+      "common_names": [
+        "rat poison",
+        "rodenticide"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Anticoagulants (brodifacoum etc.) — internal bleeding 3–5 days after ingestion",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/anticoagulant-rodenticide-poisoning-in-animals",
+      "notes": "Bleeding starts 3–5 days AFTER ingestion, when owners no longer connect symptoms to the bait. Bring the bait package to the clinic — the antidote depends on the active ingredient. Cats also poison themselves by eating poisoned rodents. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "permethrin",
+      "category": "household",
+      "common_names": [
+        "permethrin (dog flea products on cats)"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "non_toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Permethrin — feline neurotoxin: tremors, seizures",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/insecticide-and-acaricide-organic-toxicity/pyrethrins-and-pyrethroids-toxicosis-in-animals",
+      "notes": "Dog flea/tick spot-ons with permethrin are DEADLY to cats — even contact with a treated dog matters. Always check the label: 'for dogs only' means it. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "household-bleach",
+      "category": "household",
+      "common_names": [
+        "bleach",
+        "chlorine cleaners"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Corrosive: burns of mouth, esophagus, stomach",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/household-hazards/household-hazards-in-animals",
+      "notes": "Concentrated chlorine cleaners burn mucous membranes; cats also lick fumes-covered fur. Do NOT induce vomiting with corrosives — rinse the mouth and go to a clinic. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "laundry-pods",
+      "category": "household",
+      "common_names": [
+        "laundry pods",
+        "detergent capsules"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Concentrated surfactants — mucosal burns, aspiration pneumonia from foam",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/household-hazards/household-hazards-in-animals",
+      "notes": "Bright capsules look like toys; bitten ones release concentrate — burns and foam aspiration into the lungs. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "essential-oils",
+      "category": "household",
+      "common_names": [
+        "essential oils",
+        "tea tree oil"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "toxic",
+      "toxic_principle": "Phenolic compounds — cats cannot glucuronidate; tea tree oil most dangerous",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/household-hazards/household-hazards-in-animals",
+      "notes": "Cats cannot metabolize essential-oil compounds: diffusers in a closed room, oil on fur or paws cause tremors and liver damage. Tea tree oil is the worst — never apply to animals. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "nicotine-vapes",
+      "category": "household",
+      "common_names": [
+        "nicotine",
+        "cigarettes",
+        "vape liquid"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Nicotine — tremors, seizures, respiratory failure",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/household-hazards/household-hazards-in-animals",
+      "notes": "Cigarette butts, nicotine pouches and especially vape liquid (high concentration) cause rapid poisoning: vomiting, tremors, seizures. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "cannabis",
+      "category": "household",
+      "common_names": [
+        "cannabis",
+        "marijuana",
+        "THC edibles"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "THC — ataxia, urinary incontinence, hypothermia; edibles often add chocolate/xylitol",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/household-hazards/household-hazards-in-animals",
+      "notes": "Dogs have more cannabinoid receptors than humans — even secondhand exposure matters; edibles combine THC with chocolate or xylitol. Tell the vet honestly what happened: treatment differs. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "batteries",
+      "category": "household",
+      "common_names": [
+        "batteries",
+        "button cells"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Electrochemical burns (esophagus perforation within hours) + heavy metals",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/household-hazards/household-hazards-in-animals",
+      "notes": "A swallowed button cell burns through the esophagus within hours — an emergency even without symptoms. Punctured batteries leak alkali. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "deicing-reagents",
+      "category": "household",
+      "common_names": [
+        "de-icing salt",
+        "sidewalk reagents"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Salts irritate paws; licking causes GI upset and sodium load",
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "Winter paw irritation and burns; dogs lick reagents off their paws. Wash paws after walks; consider protective wax or boots. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "human-cold-drops",
+      "category": "human_medication",
+      "common_names": [
+        "nasal drops (xylometazoline)",
+        "cold medicine"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Alpha-adrenergic agonists — bradycardia, collapse",
+      "symptoms": null,
+      "source_name": "Merck Veterinary Manual (via BioVet dataset)",
+      "source_url": "https://www.merckvetmanual.com/toxicology/toxicities-from-human-drugs/toxicities-from-human-drugs-in-animals",
+      "notes": "Human vasoconstrictor nasal drops cause dangerous heart-rate and blood-pressure drops in pets. Never self-treat a pet's runny nose with human drops. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "isoniazid",
+      "category": "human_medication",
+      "common_names": [
+        "isoniazid"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Isoniazid — rapid seizures in dogs; used criminally by dog poisoners in RF",
+      "symptoms": null,
+      "source_name": "ASPCA Poison Control (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control",
+      "notes": "TB drug, extremely toxic to dogs (seizures within 30–60 min). In Russia it is notoriously used in poisoned street baits — a walk hazard. Antidote is vitamin B6, minutes matter. Evidence level: clinic-reviewed."
+    },
+    {
+      "key": "yogurt",
+      "category": "food",
+      "common_names": [
+        "yogurt",
+        "fermented milk"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Lactose (most adult dogs and cats are lactase-deficient); xylitol in sweetened yogurts",
+      "symptoms": null,
+      "source_name": "ASPCA People Foods to Avoid Feeding Your Pets (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "notes": "A little plain, unsweetened yogurt is usually harmless, but most adult cats and dogs lack lactase, so dairy causes diarrhoea. Never give yogurts with sweeteners — the xylitol in them is lethal to dogs. Start with a teaspoon and watch the stool. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/sobaki/mozhno-li-sobake-moloko/"
+    },
+    {
+      "key": "begonia",
+      "category": "plant",
+      "common_names": [
+        "begonia"
+      ],
+      "scientific_name": "Begonia spp.",
+      "genus": [
+        "Begonia"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Soluble calcium oxalates",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/begonia",
+      "notes": "Soluble calcium oxalates, most concentrated in the tubers and roots. Dogs and cats get drooling and vomiting; kidney failure has been described in grazing animals that ate large amounts. Ate a tuber or a lot of leaves — see a vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "jade-plant",
+      "category": "plant",
+      "common_names": [
+        "jade plant",
+        "crassula"
+      ],
+      "scientific_name": "Crassula ovata",
+      "genus": [
+        "Crassula"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Unknown",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/jade-plant",
+      "notes": "The toxic principle is unknown. After eating it — vomiting, lethargy, sometimes a wobbly gait. If signs appear, see a vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "calla-lily",
+      "category": "plant",
+      "common_names": [
+        "calla lily",
+        "zantedeschia"
+      ],
+      "scientific_name": "Zantedeschia aethiopica",
+      "genus": [
+        "Zantedeschia"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Insoluble calcium oxalates",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calla-lily",
+      "notes": "Insoluble calcium oxalates (as in spathiphyllum and monstera): intense burning in the mouth, drooling, vomiting, difficulty swallowing. Systemic poisoning is usually absent, but with mouth pain and refusal to eat — see a vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "pothos",
+      "category": "plant",
+      "common_names": [
+        "pothos",
+        "golden pothos",
+        "epipremnum"
+      ],
+      "scientific_name": "Epipremnum aureum",
+      "genus": [
+        "Epipremnum"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Insoluble calcium oxalates",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/golden-pothos",
+      "notes": "Insoluble calcium oxalates: burning in the mouth, drooling, vomiting, difficulty swallowing. Systemic poisoning is usually absent, but with mouth pain and refusal to eat — see a vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "amaryllis",
+      "category": "plant",
+      "common_names": [
+        "amaryllis",
+        "hippeastrum"
+      ],
+      "scientific_name": "Amaryllis belladonna, Hippeastrum spp.",
+      "genus": [
+        "Amaryllis",
+        "Hippeastrum"
+      ],
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Lycorine and other Amaryllidaceae alkaloids",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/amaryllis",
+      "notes": "Lycorine and other alkaloids, most concentrated in the bulb (as in daffodils): vomiting, drooling, diarrhoea, abdominal pain, lethargy, tremors. Ate a bulb or part of the plant — see a vet straight away. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "yucca",
+      "category": "plant",
+      "common_names": [
+        "yucca"
+      ],
+      "scientific_name": "Yucca spp.",
+      "genus": [
+        "Yucca"
+      ],
+      "dog_status": "mild",
+      "cat_status": "mild",
+      "toxic_principle": "Saponins",
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/yucca",
+      "notes": "Saponins: vomiting in dogs and cats. The stiff, sharp-edged leaves can injure the mouth. If vomiting repeats — see a vet. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/yadovitye-rasteniya/"
+    },
+    {
+      "key": "boston-fern",
+      "category": "plant",
+      "common_names": [
+        "Boston fern",
+        "nephrolepis"
+      ],
+      "scientific_name": "Nephrolepis exaltata",
+      "genus": [
+        "Nephrolepis"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/boston-fern",
+      "notes": "Not toxic to dogs and cats. Do not confuse it with asparagus fern, which is also commonly called a 'fern' and irritates the skin and digestive tract. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/"
+    },
+    {
+      "key": "areca-palm",
+      "category": "plant",
+      "common_names": [
+        "areca palm",
+        "butterfly palm"
+      ],
+      "scientific_name": "Dypsis lutescens",
+      "genus": [
+        "Dypsis"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/areca-palm",
+      "notes": "Not toxic to dogs and cats. Do not confuse it with the sago palm (cycad), which looks like a palm and is deadly. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/"
+    },
+    {
+      "key": "christmas-cactus",
+      "category": "plant",
+      "common_names": [
+        "Christmas cactus",
+        "schlumbergera"
+      ],
+      "scientific_name": "Schlumbergera spp.",
+      "genus": [
+        "Schlumbergera"
+      ],
+      "dog_status": "non_toxic",
+      "cat_status": "non_toxic",
+      "toxic_principle": null,
+      "symptoms": null,
+      "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/christmas-cactus",
+      "notes": "Not toxic to dogs and cats. Eating a lot of leaves may cause mild stomach upset. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/"
+    }
+  ]
+}
