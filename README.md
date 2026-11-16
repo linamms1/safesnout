@@ -16,11 +16,15 @@ Next.js 16 (App Router, `proxy.ts` for auth), TypeScript, Tailwind v4, shadcn/ui
    | Variable | Used for |
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Database and sign-in |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Server only: demo loader and tests. Never reaches the browser. |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Server only: demo loader, reference loader, product cache, and tests. Never reaches the browser. |
+   | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Check tab: photo identification and label transcription (Claude through the Vercel AI SDK). `ANTHROPIC_MODEL` is the model id, e.g. `claude-opus-5-5`. |
+   | `PLANTNET_API_KEY` | Check tab: plant photo identification (Pl@ntNet) |
+   | `OPFF_CONTACT_EMAIL` | Check tab: contact address sent in the Open Pet Food Facts User-Agent header (barcode lookups) |
 
-   Later phases add `ANTHROPIC_API_KEY`, `PLANTNET_API_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`, `OPFF_CONTACT_EMAIL`. If a required variable is missing, the app shows a configuration error page instead of failing silently.
+   Later phases add `EMAIL_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`. If a required variable is missing, the app shows a configuration error instead of failing silently; Check tab features that need a missing key show a configuration error and a "Not sure" result, never a guessed one.
 3. Apply the schema: `npx supabase login`, `npx supabase link --project-ref <ref>`, then `npx supabase db push --remote`. Run login and link in a real terminal, because they are interactive.
-4. `npm run dev`
+4. Load the safety reference data: `npm run load:reference` (safe to run again; it upserts by row key).
+5. `npm run dev`
 
 ## Scripts
 
@@ -29,9 +33,10 @@ Next.js 16 (App Router, `proxy.ts` for auth), TypeScript, Tailwind v4, shadcn/ui
 | `npm run dev` / `build` / `start` / `lint` / `typecheck` | Standard Next.js tasks |
 | `npm test` | Unit tests (Vitest), no network |
 | `npm run test:rls` | Integration tests against the **hosted** Supabase project: household isolation (RLS) and demo load/reset. Creates throwaway `rls-test-*@example.com` users and deletes them. |
-| `npm run test:e2e` | Playwright on a phone viewport against `npm run start` (run `npm run build` first). Covers invite/join and live sync between two sessions. |
+| `npm run test:e2e` | Playwright on a phone viewport against `npm run start` (run `npm run build` first). Covers invite/join, live sync, logging, and the Check tab. Check tab tests that call Claude or Pl@ntNet run only when those keys are set. |
 | `npm run test:cleanup` | Removes leftover test accounts if a test run was interrupted |
 | `npm run seed:demo` | Loads or resets the demo household from `data/seed_demo.json` |
+| `npm run load:reference` | Upserts `data/safety_reference.json` into `safety_reference` (idempotent, never deletes) |
 
 ## Demo data
 

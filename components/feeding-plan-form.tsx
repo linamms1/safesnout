@@ -11,7 +11,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { initialFormState } from "@/lib/form";
 import type { FeedingPlan } from "@/lib/types";
 
-export function FeedingPlanForm({ petId, plan }: { petId: string; plan?: FeedingPlan }) {
+/** Values carried over from a barcode scan on the Check tab (new plans only). */
+export interface FeedingPlanPrefill {
+  food_name?: string;
+  food_barcode?: string;
+  ingredients_text?: string;
+}
+
+export function FeedingPlanForm({ petId, plan, prefill }: { petId: string; plan?: FeedingPlan; prefill?: FeedingPlanPrefill }) {
   const [state, action] = useActionState(saveFeedingPlan, initialFormState);
   const [count, setCount] = useState(plan?.meal_times.length || 1);
 
@@ -20,11 +27,12 @@ export function FeedingPlanForm({ petId, plan }: { petId: string; plan?: Feeding
       <input type="hidden" name="pet_id" value={petId} />
       {plan && <input type="hidden" name="plan_id" value={plan.id} />}
       <input type="hidden" name="meals_per_day" value={count} />
+      <input type="hidden" name="food_barcode" value={plan?.food_barcode ?? prefill?.food_barcode ?? ""} />
       <FormMessage state={state} />
 
       <div className="grid gap-2">
         <Label htmlFor="food_name">Food name</Label>
-        <Input id="food_name" name="food_name" defaultValue={plan?.food_name} required maxLength={120} placeholder="Salmon & Rice Adult" />
+        <Input id="food_name" name="food_name" defaultValue={plan?.food_name ?? prefill?.food_name} required maxLength={120} placeholder="Salmon & Rice Adult" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="amount_text">Amount per meal</Label>
@@ -48,7 +56,7 @@ export function FeedingPlanForm({ petId, plan }: { petId: string; plan?: Feeding
         <Textarea
           id="ingredients_text"
           name="ingredients_text"
-          defaultValue={plan?.ingredients_text ?? ""}
+          defaultValue={plan?.ingredients_text ?? prefill?.ingredients_text ?? ""}
           maxLength={4000}
           placeholder="Copy from the bag: salmon, rice, oatmeal, ..."
         />

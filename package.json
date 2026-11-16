@@ -13,14 +13,20 @@
     "seed:demo": "tsx scripts/seed-demo.ts",
     "db:push": "supabase db push",
     "typecheck": "tsc --noEmit",
-    "test:cleanup": "tsx scripts/cleanup-test-data.ts"
+    "test:cleanup": "tsx scripts/cleanup-test-data.ts",
+    "load:reference": "tsx scripts/load-safety-reference.ts",
+    "predev": "node scripts/copy-zxing-wasm.mjs",
+    "prebuild": "node scripts/copy-zxing-wasm.mjs"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.105",
     "@base-ui/react": "^1.9.0",
     "@date-fns/tz": "^1.5.0",
     "@hookform/resolvers": "^7.0.6",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",
+    "ai": "^7.0.173",
+    "barcode-detector": "^3.2.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",

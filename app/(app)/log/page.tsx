@@ -11,11 +11,20 @@ import { loadCareTasks } from "@/lib/data";
 import { requireHousehold, requireUser, selectPet } from "@/lib/household";
 import { todayLocalDate } from "@/lib/schedule";
 import { toLocalDateTimeInput } from "@/lib/time";
+import { prefillParam } from "@/lib/prefill";
 
 export const metadata: Metadata = { title: "Log" };
 
 export default async function LogPage({ searchParams }: PageProps<"/log">) {
-  const { pet: petParam } = await searchParams;
+  const sp = await searchParams;
+  const petParam = sp.pet;
+  // Optional values from the Check tab ("Log this", "Log as meal").
+  const foodPrefill = {
+    food_name: prefillParam(sp.food, 120),
+    ingredients_text: prefillParam(sp.ingredients, 4000),
+    is_treat: sp.meal === "1" ? false : undefined,
+  };
+  const eventNote = prefillParam(sp.note, 2000);
   const ctx = await requireHousehold();
   const pet = selectPet(ctx.pets, petParam);
 
@@ -52,17 +61,23 @@ export default async function LogPage({ searchParams }: PageProps<"/log">) {
           <CardDescription>Tap what you noticed in {pet.name}. You can add a note and change the time.</CardDescription>
         </CardHeader>
         <CardContent>
-          <HealthEventButtons petId={pet.id} petName={pet.name} nowLocal={nowLocal} />
+          <HealthEventButtons
+            petId={pet.id}
+            petName={pet.name}
+            nowLocal={nowLocal}
+            initialType={sp.event === "other" ? "other" : null}
+            initialNotes={eventNote}
+          />
         </CardContent>
       </Card>
 
-      <Card>
+      <Card id="extra-food">
         <CardHeader>
           <CardTitle className="text-lg">Extra food or treat</CardTitle>
           <CardDescription>Anything outside the usual meals. Usual meals are checked off on Today.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ExtraFoodForm petId={pet.id} nowLocal={nowLocal} />
+          <ExtraFoodForm petId={pet.id} nowLocal={nowLocal} prefill={foodPrefill} />
         </CardContent>
       </Card>
 

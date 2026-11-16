@@ -38,8 +38,21 @@ function useSuccess(state: FormState, onSuccess?: () => void) {
   return formRef;
 }
 
-export function HealthEventButtons({ petId, petName, nowLocal }: { petId: string; petName: string; nowLocal: string }) {
-  const [type, setType] = useState<HealthEventType | null>(null);
+export function HealthEventButtons({
+  petId,
+  petName,
+  nowLocal,
+  initialType = null,
+  initialNotes,
+}: {
+  petId: string;
+  petName: string;
+  nowLocal: string;
+  /** Opens the dialog for this type on load (used by "Log this" on the Check tab). */
+  initialType?: HealthEventType | null;
+  initialNotes?: string;
+}) {
+  const [type, setType] = useState<HealthEventType | null>(initialType);
   const [state, action] = useActionState(logHealthEvent, initialFormState);
   const formRef = useSuccess(state, () => setType(null));
   const label = HEALTH_EVENT_TYPES.find((t) => t.value === type)?.label;
@@ -71,7 +84,7 @@ export function HealthEventButtons({ petId, petName, nowLocal }: { petId: string
             </div>
             <div className="grid gap-2">
               <Label htmlFor="event_notes">Notes (optional)</Label>
-              <Textarea id="event_notes" name="notes" maxLength={2000} />
+              <Textarea id="event_notes" name="notes" maxLength={2000} defaultValue={initialNotes} />
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setType(null)}>
@@ -86,7 +99,16 @@ export function HealthEventButtons({ petId, petName, nowLocal }: { petId: string
   );
 }
 
-export function ExtraFoodForm({ petId, nowLocal }: { petId: string; nowLocal: string }) {
+export function ExtraFoodForm({
+  petId,
+  nowLocal,
+  prefill,
+}: {
+  petId: string;
+  nowLocal: string;
+  /** Values carried over from the Check tab ("Log this" / "Log as meal"). */
+  prefill?: { food_name?: string; ingredients_text?: string; is_treat?: boolean };
+}) {
   const [state, action] = useActionState(logExtraFood, initialFormState);
   const formRef = useSuccess(state);
   return (
@@ -95,7 +117,7 @@ export function ExtraFoodForm({ petId, nowLocal }: { petId: string; nowLocal: st
       <FormMessage state={state.error ? state : {}} />
       <div className="grid gap-2">
         <Label htmlFor="food_name">What was eaten</Label>
-        <Input id="food_name" name="food_name" required maxLength={120} placeholder="Chicken jerky" />
+        <Input id="food_name" name="food_name" required maxLength={120} placeholder="Chicken jerky" defaultValue={prefill?.food_name} />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="grid gap-2">
@@ -114,12 +136,18 @@ export function ExtraFoodForm({ petId, nowLocal }: { petId: string; nowLocal: st
         </div>
       </div>
       <label className="flex min-h-11 items-center gap-3">
-        <input type="checkbox" name="is_treat" className="size-5" defaultChecked />
+        <input type="checkbox" name="is_treat" className="size-5" defaultChecked={prefill?.is_treat ?? true} />
         Treat or human snack
       </label>
       <div className="grid gap-2">
         <Label htmlFor="food_ingredients">Ingredients (optional)</Label>
-        <Textarea id="food_ingredients" name="ingredients_text" maxLength={4000} placeholder="chicken, glycerin, salt" />
+        <Textarea
+          id="food_ingredients"
+          name="ingredients_text"
+          maxLength={4000}
+          placeholder="chicken, glycerin, salt"
+          defaultValue={prefill?.ingredients_text}
+        />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="food_logged_at">When</Label>

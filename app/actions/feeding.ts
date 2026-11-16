@@ -18,6 +18,7 @@ const planSchema = z
       .max(12, "Up to 12 meals per day"),
     meals_per_day: z.number().int().min(1).max(12),
     ingredients_text: z.string().max(4000).nullable(),
+    food_barcode: z.string().regex(/^\d{8,14}$/, "Barcode must be 8 to 14 digits").nullable(),
     active: z.boolean(),
   })
   .refine((p) => p.meal_times.length === p.meals_per_day, {
@@ -34,6 +35,7 @@ function parsePlan(formData: FormData) {
     meal_times: times,
     meals_per_day: perDayRaw === "" ? times.length : Number(perDayRaw),
     ingredients_text: optionalStr(formData, "ingredients_text"),
+    food_barcode: optionalStr(formData, "food_barcode"),
     active: formData.get("active") === "on",
   });
 }

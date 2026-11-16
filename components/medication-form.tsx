@@ -15,7 +15,15 @@ import type { Medication } from "@/lib/types";
  * Every field is typed by the owner (copied from the label or the vet's
  * instructions). SafeSnout never suggests or calculates a dose.
  */
-export function MedicationForm({ petId, medication }: { petId: string; medication?: Medication }) {
+/** Fields confirmed by the owner from a label scan on the Check tab (new medications only). */
+export interface MedicationPrefill {
+  name?: string;
+  strength_text?: string;
+  directions_text?: string;
+  quantity_on_hand?: string;
+}
+
+export function MedicationForm({ petId, medication, prefill }: { petId: string; medication?: Medication; prefill?: MedicationPrefill }) {
   const [state, action] = useActionState(saveMedication, initialFormState);
   const [asNeeded, setAsNeeded] = useState(medication ? medication.doses_per_day === null : false);
   const [count, setCount] = useState(medication?.dose_times.length || 1);
@@ -28,11 +36,11 @@ export function MedicationForm({ petId, medication }: { petId: string; medicatio
 
       <div className="grid gap-2">
         <Label htmlFor="name">Medication name</Label>
-        <Input id="name" name="name" defaultValue={medication?.name} required maxLength={120} placeholder="Carprofen" />
+        <Input id="name" name="name" defaultValue={medication?.name ?? prefill?.name} required maxLength={120} placeholder="Carprofen" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="strength_text">Strength (from the label)</Label>
-        <Input id="strength_text" name="strength_text" defaultValue={medication?.strength_text ?? ""} maxLength={120} placeholder="25 mg chewable tablet" />
+        <Input id="strength_text" name="strength_text" defaultValue={medication?.strength_text ?? prefill?.strength_text ?? ""} maxLength={120} placeholder="25 mg chewable tablet" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="form">Form</Label>
@@ -40,7 +48,7 @@ export function MedicationForm({ petId, medication }: { petId: string; medicatio
       </div>
       <div className="grid gap-2">
         <Label htmlFor="directions_text">Directions (copy exactly from the label or your vet)</Label>
-        <Textarea id="directions_text" name="directions_text" defaultValue={medication?.directions_text ?? ""} maxLength={2000} />
+        <Textarea id="directions_text" name="directions_text" defaultValue={medication?.directions_text ?? prefill?.directions_text ?? ""} maxLength={2000} />
         <p className="text-xs text-muted-foreground">SafeSnout shows this text as you typed it. It never suggests or changes a dose.</p>
       </div>
 
@@ -89,7 +97,7 @@ export function MedicationForm({ petId, medication }: { petId: string; medicatio
             inputMode="decimal"
             step="any"
             min="0"
-            defaultValue={medication?.quantity_on_hand ?? ""}
+            defaultValue={medication?.quantity_on_hand ?? prefill?.quantity_on_hand ?? ""}
             placeholder="30"
           />
         </div>

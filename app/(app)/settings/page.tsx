@@ -12,6 +12,7 @@ import {
 } from "@/components/household-forms";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DataSourcesCard } from "@/components/data-sources-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireHousehold, requireUser } from "@/lib/household";
 import { demoAccess } from "@/lib/seed/demo-access";
@@ -159,6 +160,8 @@ export default async function SettingsPage() {
           </CardContent>
         </Card>
       )}
+
+      <DataSourcesCard />
 
       <Button variant="outline" render={<Link href="/onboarding" />}>
         Create another household

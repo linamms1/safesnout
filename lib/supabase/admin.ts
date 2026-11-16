@@ -3,8 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 import { getPublicEnv, getServiceRoleKey } from "@/lib/env.server";
 
 /**
- * Service-role client. Bypasses RLS, so it is used ONLY for the demo loader
- * (and, in later phases, reference-data loading). Never use it for user requests.
+ * Service-role client. Bypasses RLS, so it is used ONLY for the demo loader and for
+ * writing shared reference data (product_cache). Never use it to read or write
+ * household data on behalf of a user.
  */
 export function createAdminClient() {
   const env = getPublicEnv();
