@@ -33,12 +33,12 @@ describe.skipIf(!hasSupabaseEnv)("safety data", () => {
     await cleanup(admin, [member, outsider], householdId ? [householdId] : []);
   });
 
-  it("the reference loader is idempotent (101 rows after loading twice)", async () => {
+  it("the reference loader is idempotent (102 rows after loading twice)", async () => {
     const file = JSON.parse(readFileSync("data/safety_reference.json", "utf8"));
     const first = await loadSafetyReference(admin, file);
     const second = await loadSafetyReference(admin, file);
-    expect(first.totalRows).toBe(101);
-    expect(second.totalRows).toBe(101);
+    expect(first.totalRows).toBe(102);
+    expect(second.totalRows).toBe(102);
     expect(second.skipped).toEqual([]);
     const lily = await admin.from("safety_reference").select("genus, category").eq("ref_key", "lily").single();
     expect(lily.data).toEqual({ genus: ["Lilium", "Hemerocallis"], category: "plant" });
@@ -46,7 +46,7 @@ describe.skipIf(!hasSupabaseEnv)("safety data", () => {
 
   it("signed-in users can read reference data but cannot change it", async () => {
     const read = await member.client.from("safety_reference").select("id", { count: "exact", head: true });
-    expect(read.count).toBe(101);
+    expect(read.count).toBe(102);
     const insert = await member.client.from("safety_reference").insert({
       category: "food",
       common_names: ["fake safe food"],

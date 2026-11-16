@@ -1863,6 +1863,24 @@
       "source_name": "ASPCA Toxic and Non-Toxic Plants list (via BioVet dataset)",
       "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/christmas-cactus",
       "notes": "Not toxic to dogs and cats. Eating a lot of leaves may cause mild stomach upset. Evidence level: clinic-reviewed. Additional sources: https://bio.vet/wiki/voprosy/koshki/bezopasnye-rasteniya-dlya-doma/"
+    },
+    {
+      "key": "acetaminophen",
+      "category": "human_medication",
+      "common_names": [
+        "acetaminophen",
+        "paracetamol",
+        "Tylenol"
+      ],
+      "scientific_name": null,
+      "genus": null,
+      "dog_status": "toxic",
+      "cat_status": "toxic",
+      "toxic_principle": "Acetaminophen: cats cannot break it down well, causing methemoglobinemia (damaged red blood cells) and liver damage",
+      "symptoms": "Cats: brown or muddy gums, fast breathing, weakness, lethargy, vomiting, swelling of the face or paws. Dogs: vomiting, abdominal pain, lethargy, facial or paw swelling, liver damage.",
+      "source_name": "Merck Veterinary Manual",
+      "source_url": "https://www.merckvetmanual.com/toxicology/toxicities-from-human-drugs/analgesics-toxicity",
+      "notes": "Never give Tylenol to a pet. Cats are especially sensitive and can be poisoned by small amounts. Added by the SafeSnout team from the Merck Veterinary Manual. Evidence level: team-added, cited."
     }
   ]
 }

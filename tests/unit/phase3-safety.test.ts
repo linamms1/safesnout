@@ -178,10 +178,7 @@ describe("seed text_checks against data/safety_reference.json", () => {
     for (const petKey of check.pets) {
       it(`${check.input} for ${petKey}: expected ${check.expected}`, () => {
         const r = decideVerdict(realIndex, text(check.input, species(petKey)));
-        if (check.input === "acetaminophen") {
-          // Known gap in the reference file: no acetaminophen row yet, so not_sure (documented).
-          expect(r.verdict).toBe("not_sure");
-        } else if (check.expected === "toxic") {
+        if (check.expected === "toxic") {
           expect(r.verdict).toBe("toxic");
           expect(r.matched?.source_name).toBeTruthy();
         } else if (check.expected === "not_sure") {
@@ -196,9 +193,9 @@ describe("seed text_checks against data/safety_reference.json", () => {
 });
 
 describe("reference loader rows", () => {
-  it("loads all 101 rows from the file and strips nothing required", () => {
+  it("loads all 102 rows from the file and strips nothing required", () => {
     const { rows, skipped } = buildReferenceRows(file);
-    expect(rows).toHaveLength(101);
+    expect(rows).toHaveLength(102);
     expect(skipped).toEqual([]);
     expect(rows.every((r) => r.source_name && r.source_url && r.ref_key)).toBe(true);
     expect(rows.find((r) => r.ref_key === "lily")?.genus).toEqual(["Lilium", "Hemerocallis"]);
