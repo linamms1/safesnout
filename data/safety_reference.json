@@ -23,7 +23,7 @@
       "unknown for a species means 'not assessed' and must produce the not_sure verdict, never safe."
     ],
     "known_gaps": {
-      "human_medication": "Only 4 rows (ibuprofen/naproxen/diclofenac group, aspirin, nasal decongestant drops, isoniazid). MISSING: diphenhydramine, pseudoephedrine, melatonin, vitamin D, iron, antidepressants, ADHD medications, loperamide, omeprazole, cetirizine, gabapentin, tramadol, zinc, xylitol-containing products.",
+      "human_medication": "Only 5 rows (ibuprofen/naproxen/diclofenac group, aspirin, nasal decongestant drops, isoniazid, acetaminophen/paracetamol). MISSING: diphenhydramine, pseudoephedrine, melatonin, vitamin D, iron, antidepressants, ADHD medications, loperamide, omeprazole, cetirizine, gabapentin, tramadol, zinc, xylitol-containing products.",
       "food": "MISSING: nutmeg, peanut butter, tuna, salmon, corn, beef, almonds, peanuts, cinnamon, honey, fat trimmings.",
       "plant": "Only 44 plants in this file. The Phase 3 in-app ASPCA importer adds roughly 1,500 plant names grouped by scientific name, with explicit toxic/non-toxic labels per species but no symptoms, toxic principles, or plant-page links. MISSING examples in this file: parlor palm, money tree, cast iron plant, fiddle leaf fig, catnip, rosemary, lavender, marigold, lilac, foxglove, mistletoe, castor bean, lantana, string of pearls, calathea, bamboo, hosta.",
       "household": "MISSING: pesticides, slug bait, fertilizer, candles/potpourri, batteries, paint.",
